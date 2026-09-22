@@ -329,53 +329,77 @@ export default function HomePage() {
               <div key={idx} className="ref-partner-badge">
                 <div className="partner-logo-mark">
                   {pt.type === 'eu' && (
-                    <div className="eu-flag-box">
-                      <div className="eu-stars">★ ★ ★</div>
-                      <strong>European Union</strong>
-                      <small>EU-ACT</small>
-                    </div>
+                    <img
+                      src="/assets/img/partners/eu-act.svg"
+                      alt="European Union EU-ACT"
+                      className="partner-logo-img logo-eu"
+                    />
                   )}
                   {pt.type === 'bc' && (
-                    <div className="bc-box">
-                      <span className="bc-dots">●●●●</span>
-                      <strong>BRITISH COUNCIL</strong>
-                    </div>
+                    <img
+                      src="/assets/img/partners/british-council.svg"
+                      alt="British Council"
+                      className="partner-logo-img logo-bc"
+                    />
                   )}
                   {pt.type === 'eglai' && (
-                    <div className="eglai-box">
-                      <span className="eglai-icon">🌿</span>
-                      <strong>EGLAI</strong>
-                      <small>Ethics & Leadership</small>
-                    </div>
+                    <img
+                      src="/assets/img/partners/eglai.svg"
+                      alt="EGLAI Ethics &amp; Leadership"
+                      className="partner-logo-img logo-eglai"
+                    />
                   )}
                   {pt.type === 'idea' && (
-                    <div className="idea-box">
-                      <strong>International IDEA</strong>
-                    </div>
+                    <img
+                      src="/assets/img/partners/international-idea-lockup.svg"
+                      alt="International IDEA"
+                      className="partner-logo-img logo-idea"
+                    />
                   )}
                   {pt.type === 'edsi' && (
-                    <div className="edsi-box">
-                      <span className="edsi-logo">EDSI</span>
-                    </div>
+                    <img
+                      src="/assets/img/partners/edsi.png"
+                      alt="Centre for Development Support Initiatives / EDSI"
+                      className="partner-logo-img logo-edsi"
+                    />
                   )}
                   {pt.type === 'sweep' && (
-                    <div className="sweep-box">
-                      <span className="sweep-logo">SWEEP</span>
-                      <small>ACADEMY</small>
+                    <div className="partner-composite-box">
+                      <img
+                        src="/assets/img/partners/sweep-academy.png"
+                        alt="SWEEP Academy"
+                        className="partner-icon-img"
+                      />
+                      <div className="partner-text-stack">
+                        <strong className="sweep-brand-text">SWEEP</strong>
+                        <small className="sweep-sub-text">ACADEMY</small>
+                      </div>
                     </div>
                   )}
                   {pt.type === 'fgn' && (
-                    <div className="fgn-box">
-                      <span className="coat-of-arms">🦅</span>
-                      <strong>Federal Government</strong>
-                      <small>of Nigeria</small>
+                    <div className="partner-composite-box">
+                      <img
+                        src="/assets/img/partners/nigeria-coat-of-arms.svg"
+                        alt="Federal Government of Nigeria"
+                        className="partner-icon-img coat-arms-img"
+                      />
+                      <div className="partner-text-stack">
+                        <strong>Federal Government</strong>
+                        <small>of Nigeria</small>
+                      </div>
                     </div>
                   )}
                   {pt.type === 'rsg' && (
-                    <div className="rsg-box">
-                      <span className="rivers-crest">⚖️</span>
-                      <strong>Rivers State</strong>
-                      <small>Government</small>
+                    <div className="partner-composite-box">
+                      <img
+                        src="/assets/img/partners/rivers-state-government.png"
+                        alt="Rivers State Government"
+                        className="partner-icon-img rsg-crest-img"
+                      />
+                      <div className="partner-text-stack">
+                        <strong>Rivers State</strong>
+                        <small>Government</small>
+                      </div>
                     </div>
                   )}
                 </div>

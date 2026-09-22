@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 175 48" fill="none">
+  <!-- Official Flag of Europe (Scaled & Rounded) -->
+  <g transform="translate(4, 8)">
+    <clipPath id="euFlagClip">
+      <rect width="48" height="32" rx="3" ry="3"/>
+    </clipPath>
+    <g clip-path="url(#euFlagClip)">
+      <svg width="48" height="32" viewBox="0 0 900 600">
+        <rect width="900" height="600" fill="#039"/>
+        <g fill="#fc0" transform="translate(450,300)">
+          <path id="eus" d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
+          <use xlink:href="#eus" y="-400"/>
+          <g id="eus5">
+            <use xlink:href="#eus" transform="rotate(30) rotate(-30,0,200)"/>
+            <use xlink:href="#eus" transform="rotate(60) rotate(-60,0,200)"/>
+            <use xlink:href="#eus" transform="rotate(90) rotate(-90,0,200)"/>
+            <use xlink:href="#eus" transform="rotate(120) rotate(-120,0,200)"/>
+            <use xlink:href="#eus" transform="rotate(150) rotate(-150,0,200)"/>
+          </g>
+          <use xlink:href="#eus5" transform="scale(-1,1)"/>
+        </g>
+      </svg>
+    </g>
+    <!-- Subtle Border on Flag -->
+    <rect width="48" height="32" rx="3" ry="3" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+  </g>
+  <!-- Official Partner Text -->
+  <text x="60" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="-0.1">European Union</text>
+  <text x="60" y="37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0284c7" letter-spacing="0.5">EU-ACT</text>
+</svg>

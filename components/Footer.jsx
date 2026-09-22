@@ -67,9 +67,9 @@ export default function Footer() {
         <div className="ref-footer-col">
           <h4 className="ref-footer-heading">Contact Us</h4>
           <div className="ref-footer-contacts">
-            <a href="tel:+2348033402264" className="contact-row">
+            <a href="tel:+2348033402265" className="contact-row">
               <PhoneIcon size={14} />
-              <span>+234 803 340 2264</span>
+              <span>+234 803 340 2265</span>
             </a>
             <a href="tel:+2348134056222" className="contact-row">
               <PhoneIcon size={14} />

@@ -45,7 +45,7 @@ Forms included:
 - If you want a true generative AI Clinic, connect `clinic-ai.html` to a secure server-side AI endpoint. The included Clinic is fully functional for a curated knowledge base but does not call an external AI service.
 
 ## Contact configured in website
-- Phone: +234 803 340 2264
+- Phone: +234 803 340 2265
 - Email: info@rinngos.org
 - Website: www.rinngos.org
 - Facebook: https://www.facebook.com/Riversnetworkofngos

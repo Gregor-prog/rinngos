@@ -1253,32 +1253,115 @@ button, input, select, textarea {
 
 .ref-partner-badge {
   background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 16px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  min-height: 72px;
+  min-height: 80px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ref-partner-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  border-color: #cbd5e1;
 }
 
 .partner-logo-mark {
-  font-size: 0.74rem;
-  color: #1e293b;
+  width: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  line-height: 1.25;
+  justify-content: center;
 }
 
-.eu-stars { color: #f59e0b; font-size: 0.7rem; margin-bottom: 2px; }
-.bc-dots { color: #0284c7; font-size: 0.8rem; margin-bottom: 2px; }
-.eglai-icon { font-size: 1rem; }
-.coat-of-arms { font-size: 1.1rem; }
-.rivers-crest { font-size: 1rem; }
-.sweep-logo { font-weight: 900; color: #15803d; letter-spacing: 0.05em; font-size: 0.85rem; }
-.edsi-logo { font-weight: 900; color: #0369a1; font-size: 0.9rem; letter-spacing: 0.05em; }
+.partner-logo-img {
+  max-height: 40px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.partner-logo-img.logo-bc {
+  max-height: 28px;
+}
+
+.partner-logo-img.logo-eu {
+  max-height: 40px;
+}
+
+.partner-logo-img.logo-eglai {
+  max-height: 38px;
+}
+
+.partner-logo-img.logo-idea {
+  max-height: 38px;
+}
+
+.partner-logo-img.logo-edsi {
+  max-height: 42px;
+}
+
+.partner-composite-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: left;
+}
+
+.partner-icon-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.partner-icon-img.coat-arms-img {
+  width: 30px;
+  height: 30px;
+}
+
+.partner-icon-img.rsg-crest-img {
+  width: 32px;
+  height: 32px;
+}
+
+.partner-text-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.partner-text-stack strong {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.partner-text-stack small {
+  font-size: 0.65rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.sweep-brand-text {
+  font-size: 0.85rem !important;
+  font-weight: 900 !important;
+  color: #15803d !important;
+  letter-spacing: 0.04em;
+}
+
+.sweep-sub-text {
+  font-size: 0.62rem !important;
+  color: #047857 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+}
 
 /* ==================== 11. FOOTER (DEEP NAVY) ==================== */
 .ref-footer {

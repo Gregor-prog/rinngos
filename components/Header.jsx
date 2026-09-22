@@ -150,9 +150,9 @@ export default function Header() {
               <MapPinIcon size={13} />
               <span>Rivers State, Nigeria</span>
             </span>
-            <a href="tel:+2348033402264" className="topbar-item topbar-link">
+            <a href="tel:+2348033402265" className="topbar-item topbar-link">
               <PhoneIcon size={13} />
-              <span>+234 803 340 2264</span>
+              <span>+234 803 340 2265</span>
             </a>
             <a href="tel:+2348134056222" className="topbar-item topbar-link">
               <PhoneIcon size={13} />

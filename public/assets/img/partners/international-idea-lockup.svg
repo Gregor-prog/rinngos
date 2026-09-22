@@ -1,0 +1,12 @@
+<svg width="160" height="44" viewBox="0 0 160 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- International IDEA Official Abstract Democratic Figures Mark -->
+  <g transform="translate(4, 5) scale(0.36)">
+    <path d="M10.6401 20.41C16.0359 20.41 20.4101 16.0358 20.4101 10.64C20.4101 5.24417 16.0359 0.869995 10.6401 0.869995C5.24429 0.869995 0.870117 5.24417 0.870117 10.64C0.870117 16.0358 5.24429 20.41 10.6401 20.41Z" fill="#0834BA"/>
+    <path d="M35.5298 20.41C40.9256 20.41 45.2998 16.0358 45.2998 10.64C45.2998 5.24417 40.9256 0.869995 35.5298 0.869995C30.1339 0.869995 25.7598 5.24417 25.7598 10.64C25.7598 16.0358 30.1339 20.41 35.5298 20.41Z" fill="#FF7E26"/>
+    <path d="M0.870117 23.1V73.44C0.870117 84.23 9.62012 92.98 20.4101 92.98V42.64C20.4101 31.85 11.6601 23.1 0.870117 23.1Z" fill="#BED7ED"/>
+    <path d="M45.2998 23.1C34.5098 23.1 25.7598 31.85 25.7598 42.64V52.97C36.5498 52.97 45.2998 44.22 45.2998 33.43V23.1Z" fill="#BED7ED"/>
+  </g>
+  <!-- Brand Typography -->
+  <text x="32" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0834BA" letter-spacing="0.2">International</text>
+  <text x="32" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="900" fill="#0834BA" letter-spacing="1">IDEA</text>
+</svg>
