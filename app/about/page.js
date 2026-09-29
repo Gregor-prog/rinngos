@@ -2,7 +2,10 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'About Us | RINNGOS',
-  description: 'Learn about Rivers Network of NGOs (RINNGOS), our vision, mission, strategic pathway and core values.'
+  description: 'Learn about Rivers Network of NGOs (RINNGOS), our vision, mission, strategic pathway and core values.',
+  alternates: {
+    canonical: '/about',
+  },
 };
 
 export default function AboutPage() {

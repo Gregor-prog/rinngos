@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Get, UseGuards, Request } from '@nestjs/common';
+import { Controller, Post, Body, Get, Request, Headers } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { Public } from '../../common/decorators/public.decorator';
 import { Roles } from '../../common/decorators/roles.decorator';
@@ -41,6 +41,15 @@ export class AuthController {
   @Post('register-admin')
   async registerAdmin(@Body() dto: RegisterAdminDto) {
     return this.authService.registerAdmin(dto);
+  }
+
+  @Public()
+  @Post('bootstrap-admin')
+  async bootstrapAdmin(
+    @Body() dto: RegisterAdminDto,
+    @Headers('x-admin-bootstrap-token') token?: string,
+  ) {
+    return this.authService.bootstrapFirstAdmin(dto, token);
   }
 
   @Get('me')

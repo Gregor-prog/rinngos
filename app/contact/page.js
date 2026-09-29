@@ -3,7 +3,10 @@ import FormWrapper from '@/components/FormWrapper';
 
 export const metadata = {
   title: 'Contact Us | RINNGOS',
-  description: 'Get in touch with Rivers Network of NGOs (RINNGOS) Secretariat in Port Harcourt, Rivers State.'
+  description: 'Get in touch with Rivers Network of NGOs (RINNGOS) Secretariat in Port Harcourt, Rivers State.',
+  alternates: {
+    canonical: '/contact',
+  },
 };
 
 export default function ContactPage() {

@@ -1,5 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const isProduction = process.env.NODE_ENV === 'production';
+function requireEnv(name) {
+    const value = process.env[name];
+    if (!value && isProduction) {
+        throw new Error(`${name} must be set in production`);
+    }
+    return value;
+}
 exports.default = () => ({
     port: parseInt(process.env.PORT || '4000', 10),
     database: {
@@ -11,10 +19,13 @@ exports.default = () => ({
         password: process.env.REDIS_PASSWORD || '',
     },
     jwt: {
-        secret: process.env.JWT_SECRET || 'rinngos_super_secret_jwt_key_2026',
+        secret: requireEnv('JWT_SECRET') || 'development-only-jwt-secret',
         expiresIn: process.env.JWT_EXPIRATION || '1d',
-        refreshSecret: process.env.JWT_REFRESH_SECRET || 'rinngos_refresh_secret_key_2026',
+        refreshSecret: requireEnv('JWT_REFRESH_SECRET') || 'development-only-refresh-secret',
         refreshExpiresIn: process.env.JWT_REFRESH_EXPIRATION || '7d',
+    },
+    bootstrap: {
+        adminToken: process.env.ADMIN_BOOTSTRAP_TOKEN,
     },
     throttler: {
         ttl: parseInt(process.env.THROTTLE_TTL || '60', 10),

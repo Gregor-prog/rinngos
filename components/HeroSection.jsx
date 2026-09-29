@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRightIcon,
@@ -17,10 +18,13 @@ export default function HeroSection() {
       <div className="ref-hero-stage">
         {/* Background Image & Overlay */}
         <div className="ref-hero-bg">
-          <img
+          <Image
             src="/assets/img/rivers-bridge.jpg"
             alt="Port Harcourt Rivers State Waterfront and Bridge"
             className="ref-hero-img"
+            fill
+            priority
+            sizes="100vw"
           />
           <div className="ref-hero-gradient-overlay" />
         </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   PhoneIcon,
@@ -26,7 +27,7 @@ export default function Footer() {
         <div className="ref-footer-col ref-footer-brand">
           <Link href="/" className="ref-footer-logo">
             <div className="ref-footer-logo-box">
-              <img src="/assets/img/rinngos-logo.png" alt="RINNGOS" />
+              <Image src="/assets/img/rinngos-logo.png" alt="RINNGOS" width={96} height={96} />
             </div>
           </Link>
           <div className="ref-footer-taglines">
@@ -56,10 +57,10 @@ export default function Footer() {
             <li><Link href="/clinic-ai">RINNGOS Clinic AI</Link></li>
             <li><Link href="/webinars">Webinars & Events</Link></li>
             <li><Link href="/partner-with-us">Partner With Us</Link></li>
+            <li><Link href="/volunteers">Volunteer With RINNGOS</Link></li>
             <li><Link href="/news">News & Rimpact</Link></li>
             <li><Link href="/#impact">Our Impact</Link></li>
             <li><Link href="/contact">Contact</Link></li>
-            <li><Link href="/about#faqs">FAQs</Link></li>
           </ul>
         </div>
 
@@ -105,7 +106,7 @@ export default function Footer() {
             <a href="https://www.facebook.com/Riversnetworkofngos" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <FacebookIcon size={16} />
             </a>
-            <a href="https://x.com/rinngos" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
+            <a href="https://x.com/RiversNgoNetwork" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
               <TwitterXIcon size={15} />
             </a>
             <a href="https://linkedin.com/company/rinngos" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">

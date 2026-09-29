@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import HeroSection from '@/components/HeroSection';
 import {
   ArrowRightIcon,
@@ -19,7 +20,10 @@ import {
 
 export const metadata = {
   title: 'Rivers Network of NGOs (RINNGOS) | Official Portal',
-  description: 'Apex coordinating coalition uniting civil society organisations, influencing state development policy, and empowering communities across all 23 LGAs of Rivers State.'
+  description: 'Apex coordinating coalition uniting civil society organisations, influencing state development policy, and empowering communities across all 23 LGAs of Rivers State.',
+  alternates: {
+    canonical: '/',
+  },
 };
 
 export default function HomePage() {
@@ -329,46 +333,58 @@ export default function HomePage() {
               <div key={idx} className="ref-partner-badge">
                 <div className="partner-logo-mark">
                   {pt.type === 'eu' && (
-                    <img
+                    <Image
                       src="/assets/img/partners/eu-act.svg"
                       alt="European Union EU-ACT"
                       className="partner-logo-img logo-eu"
+                      width={160}
+                      height={40}
                     />
                   )}
                   {pt.type === 'bc' && (
-                    <img
+                    <Image
                       src="/assets/img/partners/british-council.svg"
                       alt="British Council"
                       className="partner-logo-img logo-bc"
+                      width={160}
+                      height={28}
                     />
                   )}
                   {pt.type === 'eglai' && (
-                    <img
+                    <Image
                       src="/assets/img/partners/eglai.svg"
                       alt="EGLAI Ethics &amp; Leadership"
                       className="partner-logo-img logo-eglai"
+                      width={140}
+                      height={38}
                     />
                   )}
                   {pt.type === 'idea' && (
-                    <img
+                    <Image
                       src="/assets/img/partners/international-idea-lockup.svg"
                       alt="International IDEA"
                       className="partner-logo-img logo-idea"
+                      width={180}
+                      height={38}
                     />
                   )}
                   {pt.type === 'edsi' && (
-                    <img
+                    <Image
                       src="/assets/img/partners/edsi.png"
                       alt="Centre for Development Support Initiatives / EDSI"
                       className="partner-logo-img logo-edsi"
+                      width={160}
+                      height={42}
                     />
                   )}
                   {pt.type === 'sweep' && (
                     <div className="partner-composite-box">
-                      <img
+                      <Image
                         src="/assets/img/partners/sweep-academy.png"
                         alt="SWEEP Academy"
                         className="partner-icon-img"
+                        width={32}
+                        height={32}
                       />
                       <div className="partner-text-stack">
                         <strong className="sweep-brand-text">SWEEP</strong>
@@ -378,10 +394,12 @@ export default function HomePage() {
                   )}
                   {pt.type === 'fgn' && (
                     <div className="partner-composite-box">
-                      <img
+                      <Image
                         src="/assets/img/partners/nigeria-coat-of-arms.svg"
                         alt="Federal Government of Nigeria"
                         className="partner-icon-img coat-arms-img"
+                        width={30}
+                        height={30}
                       />
                       <div className="partner-text-stack">
                         <strong>Federal Government</strong>
@@ -391,10 +409,12 @@ export default function HomePage() {
                   )}
                   {pt.type === 'rsg' && (
                     <div className="partner-composite-box">
-                      <img
+                      <Image
                         src="/assets/img/partners/rivers-state-government.png"
                         alt="Rivers State Government"
                         className="partner-icon-img rsg-crest-img"
+                        width={32}
+                        height={32}
                       />
                       <div className="partner-text-stack">
                         <strong>Rivers State</strong>

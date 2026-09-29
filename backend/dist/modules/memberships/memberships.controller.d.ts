@@ -20,23 +20,6 @@ export declare class MembershipsController {
         status: import(".prisma/client").$Enums.MembershipStatus;
         revalidatedAt: Date | null;
     }>;
-    lookup(query: string): Promise<{
-        id: string;
-        email: string;
-        createdAt: Date;
-        updatedAt: Date;
-        orgName: string;
-        acronym: string | null;
-        contactName: string;
-        contactRole: string;
-        phone: string;
-        cac: string;
-        lga: string;
-        thematic: string;
-        address: string;
-        status: import(".prisma/client").$Enums.MembershipStatus;
-        revalidatedAt: Date | null;
-    }[]>;
     findAll(lga?: string, status?: MembershipStatus, search?: string): Promise<{
         id: string;
         email: string;
@@ -53,6 +36,15 @@ export declare class MembershipsController {
         address: string;
         status: import(".prisma/client").$Enums.MembershipStatus;
         revalidatedAt: Date | null;
+    }[]>;
+    directory(query?: string): Promise<{
+        id: string;
+        orgName: string;
+        acronym: string;
+        lga: string;
+        thematic: string;
+        status: import(".prisma/client").$Enums.MembershipStatus;
+        revalidatedAt: Date;
     }[]>;
     findOne(id: string): Promise<{
         id: string;

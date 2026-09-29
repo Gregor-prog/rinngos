@@ -1,0 +1,16 @@
+{
+  "name": "Rivers Network of NGOs",
+  "short_name": "RINNGOS",
+  "description": "Rivers Network of NGOs official portal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#168a44",
+  "icons": [
+    {
+      "src": "/assets/img/rinngos-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -119,6 +120,7 @@ export default function Header() {
       href: '/partner-with-us',
       children: [
         { label: 'Partnership Hub', href: '/partner-with-us' },
+        { label: 'Volunteer With RINNGOS', href: '/volunteers' },
         { label: 'Donor & MDA Liaison', href: '/partner-with-us#liaison' }
       ]
     },
@@ -166,9 +168,9 @@ export default function Header() {
 
           <div className="ref-topbar-right">
             <div className="topbar-links">
-              <Link href="/membership#portal">Member Login</Link>
+              <Link href="/membership#register">Membership Registration</Link>
               <span className="topbar-sep">|</span>
-              <Link href="/team">Staff Portal</Link>
+              <Link href="/contact">Secretariat Contact</Link>
               <span className="topbar-sep">|</span>
               <Link href="/about#faqs">FAQs</Link>
             </div>
@@ -176,7 +178,7 @@ export default function Header() {
               <a href="https://www.facebook.com/Riversnetworkofngos" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                 <FacebookIcon size={14} />
               </a>
-              <a href="https://x.com/rinngos" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
+              <a href="https://x.com/RiversNgoNetwork" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
                 <TwitterXIcon size={13} />
               </a>
               <a href="https://linkedin.com/company/rinngos" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
@@ -195,10 +197,13 @@ export default function Header() {
         <div className="container ref-brandbar-inner">
           <div className="ref-brand-left">
             <Link href="/" className="ref-logo-link">
-              <img
+              <Image
                 src="/assets/img/rinngos-logo.png"
                 alt="RINNGOS Rivers Network of NGOs"
                 className="ref-logo-img"
+                width={220}
+                height={92}
+                priority
               />
             </Link>
             <div className="ref-brand-tagline">

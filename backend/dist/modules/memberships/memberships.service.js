@@ -116,14 +116,31 @@ let MembershipsService = class MembershipsService {
             },
         });
     }
-    async lookup(query) {
+    async publicDirectory(query) {
+        const where = {
+            status: {
+                in: [client_1.MembershipStatus.APPROVED, client_1.MembershipStatus.REVALIDATED],
+            },
+        };
+        if (query) {
+            where.OR = [
+                { orgName: { contains: query, mode: 'insensitive' } },
+                { acronym: { contains: query, mode: 'insensitive' } },
+                { lga: { contains: query, mode: 'insensitive' } },
+                { thematic: { contains: query, mode: 'insensitive' } },
+            ];
+        }
         return this.prisma.membership.findMany({
-            where: {
-                OR: [
-                    { orgName: { contains: query, mode: 'insensitive' } },
-                    { cac: { contains: query, mode: 'insensitive' } },
-                    { email: { contains: query, mode: 'insensitive' } },
-                ],
+            where,
+            orderBy: { orgName: 'asc' },
+            select: {
+                id: true,
+                orgName: true,
+                acronym: true,
+                lga: true,
+                thematic: true,
+                status: true,
+                revalidatedAt: true,
             },
         });
     }

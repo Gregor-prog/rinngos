@@ -3,7 +3,10 @@ import { programs } from '@/lib/data';
 
 export const metadata = {
   title: 'Our 10 Programmes | RINNGOS',
-  description: 'Explore RINNGOS ten strategic programmes for civil society strengthening and community transformation across Rivers State.'
+  description: 'Explore RINNGOS ten strategic programmes for civil society strengthening and community transformation across Rivers State.',
+  alternates: {
+    canonical: '/programmes',
+  },
 };
 
 export default function ProgrammesPage() {

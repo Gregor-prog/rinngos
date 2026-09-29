@@ -25,11 +25,11 @@ let MembershipsController = class MembershipsController {
     create(dto) {
         return this.membershipsService.create(dto);
     }
-    lookup(query) {
-        return this.membershipsService.lookup(query || '');
-    }
     findAll(lga, status, search) {
         return this.membershipsService.findAll({ lga, status, search });
+    }
+    directory(query) {
+        return this.membershipsService.publicDirectory(query || '');
     }
     findOne(id) {
         return this.membershipsService.findOne(id);
@@ -48,14 +48,6 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], MembershipsController.prototype, "create", null);
 __decorate([
-    (0, public_decorator_1.Public)(),
-    (0, common_1.Get)('lookup'),
-    __param(0, (0, common_1.Query)('q')),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", void 0)
-], MembershipsController.prototype, "lookup", null);
-__decorate([
     (0, roles_decorator_1.Roles)(client_1.Role.SUPER_ADMIN, client_1.Role.SECRETARIAT_ADMIN),
     (0, common_1.Get)(),
     __param(0, (0, common_1.Query)('lga')),
@@ -65,6 +57,14 @@ __decorate([
     __metadata("design:paramtypes", [String, String, String]),
     __metadata("design:returntype", void 0)
 ], MembershipsController.prototype, "findAll", null);
+__decorate([
+    (0, roles_decorator_1.Roles)(client_1.Role.SUPER_ADMIN, client_1.Role.SECRETARIAT_ADMIN),
+    (0, common_1.Get)('directory'),
+    __param(0, (0, common_1.Query)('q')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], MembershipsController.prototype, "directory", null);
 __decorate([
     (0, roles_decorator_1.Roles)(client_1.Role.SUPER_ADMIN, client_1.Role.SECRETARIAT_ADMIN),
     (0, common_1.Get)(':id'),

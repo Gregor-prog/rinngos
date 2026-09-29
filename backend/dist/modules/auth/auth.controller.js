@@ -58,6 +58,9 @@ let AuthController = class AuthController {
     async registerAdmin(dto) {
         return this.authService.registerAdmin(dto);
     }
+    async bootstrapAdmin(dto, token) {
+        return this.authService.bootstrapFirstAdmin(dto, token);
+    }
     getProfile(req) {
         return req.user;
     }
@@ -79,6 +82,15 @@ __decorate([
     __metadata("design:paramtypes", [RegisterAdminDto]),
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "registerAdmin", null);
+__decorate([
+    (0, public_decorator_1.Public)(),
+    (0, common_1.Post)('bootstrap-admin'),
+    __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Headers)('x-admin-bootstrap-token')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [RegisterAdminDto, String]),
+    __metadata("design:returntype", Promise)
+], AuthController.prototype, "bootstrapAdmin", null);
 __decorate([
     (0, common_1.Get)('me'),
     __param(0, (0, common_1.Request)()),
