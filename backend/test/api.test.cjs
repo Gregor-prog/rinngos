@@ -12,6 +12,7 @@ process.env.JWT_SECRET = 'a'.repeat(64);
 process.env.JWT_REFRESH_SECRET = 'b'.repeat(64);
 process.env.DATABASE_URL = 'postgresql://unused:unused@127.0.0.1:5432/unused';
 process.env.THROTTLE_LIMIT = '1000';
+delete process.env.ADMIN_BOOTSTRAP_TOKEN;
 const eventId = '00000000-0000-4000-8000-000000000001';
 let event = { id: eventId, title: 'Future learning', description: 'Reviewed session', date: new Date(Date.now() + 86400000), location: 'Online', capacity: 2 };
 let registrations = [];
@@ -74,6 +75,7 @@ test('public event details exclude attendees and admin routes require authentica
   assert.equal(result.status, 200);
   assert.ok(!Object.hasOwn(result.payload.data, 'registrations'));
   for (const route of ['events/' + eventId + '/registrations', 'memberships', 'feedback', 'contact', 'auth/me']) assert.equal((await request(route)).status, 401, route);
+  assert.equal((await request('auth/bootstrap-admin', { email: 'admin@example.org', password: 'test-only-long-password', fullName: 'Test Admin' })).status, 403);
 });
 test('invalid and privilege-injected submissions fail validation', async () => {
   assert.equal((await request('contact', { fullName: 'Visitor', email: 'invalid', message: 'Hi' })).status, 400);

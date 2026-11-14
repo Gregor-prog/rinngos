@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useEffect } from 'react';
 import { formContracts } from '@/lib/form-contracts';
 import {
@@ -33,7 +34,7 @@ export default function Footer() {
         <div className="ref-footer-col ref-footer-brand">
           <Link href="/" className="ref-footer-logo">
             <div className="ref-footer-logo-box">
-              <img src="/assets/img/rinngos-logo.png" alt="RINNGOS" width="210" height="70" loading="lazy" />
+              <Image src="/assets/img/rinngos-logo.png" alt="RINNGOS" width={210} height={70} />
             </div>
           </Link>
           <div className="ref-footer-taglines">
@@ -63,6 +64,7 @@ export default function Footer() {
             <li><Link href="/clinic-ai">RINNGOS Clinic</Link></li>
             <li><Link href="/webinars">Webinars & Events</Link></li>
             <li><Link href="/partner-with-us">Partner With Us</Link></li>
+            <li><Link href="/volunteers">Volunteer With RINNGOS</Link></li>
             <li><Link href="/news">News & Rimpact</Link></li>
             <li><Link href="/#impact">Our Impact</Link></li>
             <li><Link href="/contact">Contact</Link></li>

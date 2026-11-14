@@ -14,12 +14,6 @@ export class MembershipsController {
     return this.membershipsService.create(dto);
   }
 
-  @Public()
-  @Get('lookup')
-  lookup(@Query('q') query: string) {
-    return this.membershipsService.lookup(query || '');
-  }
-
   @Roles(Role.SUPER_ADMIN, Role.SECRETARIAT_ADMIN)
   @Get()
   findAll(
@@ -28,6 +22,18 @@ export class MembershipsController {
     @Query('search') search?: string,
   ) {
     return this.membershipsService.findAll({ lga, status, search });
+  }
+
+  @Public()
+  @Get('lookup')
+  lookup(@Query('q') query?: string) {
+    return this.membershipsService.lookup(query || '');
+  }
+
+  @Roles(Role.SUPER_ADMIN, Role.SECRETARIAT_ADMIN)
+  @Get('directory')
+  directory(@Query('q') query?: string) {
+    return this.membershipsService.publicDirectory(query || '');
   }
 
   @Roles(Role.SUPER_ADMIN, Role.SECRETARIAT_ADMIN)

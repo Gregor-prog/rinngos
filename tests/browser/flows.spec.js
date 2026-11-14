@@ -56,6 +56,13 @@ test('events, publications, search and Clinic use real service states', async ({
   await expect(page.locator('select[name="eventId"]')).not.toContainText('Archived session');
   await page.goto('/resources');
   await expect(page.getByRole('link', { name: /Open Document/ })).toHaveAttribute('href', 'https://example.org/guide.pdf');
+  await page.goto('/volunteers');
+  await page.getByLabel('Full Name *', { exact: true }).fill('Volunteer');
+  await page.getByLabel('Email Address *', { exact: true }).fill('volunteer@example.org');
+  await page.getByLabel('Phone Number *', { exact: true }).fill('+2348000000000');
+  await page.getByLabel('Affiliation *', { exact: true }).fill('Community group');
+  await page.getByRole('button', { name: /Submit Volunteer Form/ }).click();
+  await expect(page.getByRole('status')).toContainText('VOL-00000000-0000-4000-8000-000000000099');
   await page.goto('/search?q=membership');
   await expect(page.getByRole('heading', { name: 'Results for “membership”' })).toBeVisible();
   await page.goto('/clinic-ai');

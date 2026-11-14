@@ -42,6 +42,26 @@ let AuthService = class AuthService {
         const { passwordHash: _, ...result } = user;
         return result;
     }
+    async bootstrapFirstAdmin(dto, token) {
+        const expectedToken = this.configService.get('bootstrap.adminToken');
+        if (!expectedToken || token !== expectedToken) {
+            throw new common_1.ForbiddenException('Admin bootstrap is not enabled');
+        }
+        const existingAdmins = await this.prisma.user.count({
+            where: {
+                role: {
+                    in: [client_1.Role.SUPER_ADMIN, client_1.Role.SECRETARIAT_ADMIN],
+                },
+            },
+        });
+        if (existingAdmins > 0) {
+            throw new common_1.ForbiddenException('Admin bootstrap has already been completed');
+        }
+        return this.registerAdmin({
+            ...dto,
+            role: client_1.Role.SUPER_ADMIN,
+        });
+    }
     async login(dto) {
         const user = await this.prisma.user.findUnique({
             where: { email: dto.email.toLowerCase() },

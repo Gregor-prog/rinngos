@@ -2,7 +2,11 @@ import Link from 'next/link';
 
 export const metadata = { robots: { index: false, follow: false }, alternates: { canonical: '/thank-you' },
   title: 'Thank You | RINNGOS',
-  description: 'Form submission confirmation.'
+  description: 'Form submission confirmation.',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function ThankYouPage() {

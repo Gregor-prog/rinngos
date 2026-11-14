@@ -90,21 +90,13 @@ export declare class MembershipsService {
         status: import(".prisma/client").$Enums.MembershipStatus;
         revalidatedAt: Date | null;
     }>;
-    lookup(query: string): Promise<{
+    publicDirectory(query: string): Promise<{
         id: string;
-        email: string;
-        createdAt: Date;
-        updatedAt: Date;
         orgName: string;
-        acronym: string | null;
-        contactName: string;
-        contactRole: string;
-        phone: string;
-        cac: string;
+        acronym: string;
         lga: string;
         thematic: string;
-        address: string;
         status: import(".prisma/client").$Enums.MembershipStatus;
-        revalidatedAt: Date | null;
+        revalidatedAt: Date;
     }[]>;
 }

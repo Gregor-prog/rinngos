@@ -111,4 +111,35 @@ export class MembershipsService {
       orderBy: { orgName: 'asc' },
     });
   }
+
+  async publicDirectory(query: string) {
+    const where: any = {
+      status: {
+        in: [MembershipStatus.APPROVED, MembershipStatus.REVALIDATED],
+      },
+    };
+
+    if (query) {
+      where.OR = [
+        { orgName: { contains: query, mode: 'insensitive' } },
+        { acronym: { contains: query, mode: 'insensitive' } },
+        { lga: { contains: query, mode: 'insensitive' } },
+        { thematic: { contains: query, mode: 'insensitive' } },
+      ];
+    }
+
+    return this.prisma.membership.findMany({
+      where,
+      orderBy: { orgName: 'asc' },
+      select: {
+        id: true,
+        orgName: true,
+        acronym: true,
+        lga: true,
+        thematic: true,
+        status: true,
+        revalidatedAt: true,
+      },
+    });
+  }
 }

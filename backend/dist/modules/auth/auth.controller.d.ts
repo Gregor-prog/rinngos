@@ -30,5 +30,14 @@ export declare class AuthController {
         createdAt: Date;
         updatedAt: Date;
     }>;
+    bootstrapAdmin(dto: RegisterAdminDto, token?: string): Promise<{
+        id: string;
+        email: string;
+        fullName: string;
+        role: import(".prisma/client").$Enums.Role;
+        isActive: boolean;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
     getProfile(req: any): any;
 }

@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException, ConflictException } from '@nestjs/common';
+import { Injectable, UnauthorizedException, ConflictException, ForbiddenException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../prisma/prisma.service';
@@ -36,6 +36,30 @@ export class AuthService {
 
     const { passwordHash: _, ...result } = user;
     return result;
+  }
+
+  async bootstrapFirstAdmin(dto: { email: string; password: string; fullName: string }, token?: string) {
+    const expectedToken = this.configService.get<string>('bootstrap.adminToken');
+    if (!expectedToken || token !== expectedToken) {
+      throw new ForbiddenException('Admin bootstrap is not enabled');
+    }
+
+    const existingAdmins = await this.prisma.user.count({
+      where: {
+        role: {
+          in: [Role.SUPER_ADMIN, Role.SECRETARIAT_ADMIN],
+        },
+      },
+    });
+
+    if (existingAdmins > 0) {
+      throw new ForbiddenException('Admin bootstrap has already been completed');
+    }
+
+    return this.registerAdmin({
+      ...dto,
+      role: Role.SUPER_ADMIN,
+    });
   }
 
   async login(dto: { email: string; password: string }) {

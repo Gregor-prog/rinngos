@@ -23,6 +23,7 @@ export default () => {
     refreshSecret,
     refreshExpiresIn: process.env.JWT_REFRESH_EXPIRATION || '7d',
   },
+  bootstrap: { adminToken: process.env.ADMIN_BOOTSTRAP_TOKEN },
   throttler: {
     ttl: parseInt(process.env.THROTTLE_TTL || '60', 10),
     limit: parseInt(process.env.THROTTLE_LIMIT || '60', 10),

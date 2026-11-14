@@ -14,6 +14,9 @@ declare const _default: () => {
         refreshSecret: string;
         refreshExpiresIn: string;
     };
+    bootstrap: {
+        adminToken: string;
+    };
     throttler: {
         ttl: number;
         limit: number;

@@ -31,7 +31,7 @@ All four code checkpoints are implemented locally. Production release remains pe
 ## Local verification
 
 - Next.js 16.4.6 / React 19.3.1 frontend build and NestJS backend build pass.
-- ESLint passes; 8 submission/date/navigation/origin unit tests and 9 backend API tests pass.
+- ESLint passes; 9 submission/date/navigation/origin unit tests and 9 backend API tests pass.
 - Desktop and mobile browser tests cover receipts, pending states, preserved input on failure, legacy-storage removal, keyboard navigation, service content and request rejection.
 - Backend tests use an isolated Prisma double; PostgreSQL persistence and concurrent registration capacity still need staging verification.
 - Frontend production dependency audit reports no vulnerabilities. Seven moderate advisories remain in development-only lint dependencies; a compatible `npm audit fix` did not resolve them. Track upstream lint dependency updates without forcing incompatible runtime changes.

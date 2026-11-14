@@ -21,6 +21,19 @@ export declare class AuthService {
         createdAt: Date;
         updatedAt: Date;
     }>;
+    bootstrapFirstAdmin(dto: {
+        email: string;
+        password: string;
+        fullName: string;
+    }, token?: string): Promise<{
+        id: string;
+        email: string;
+        fullName: string;
+        role: import(".prisma/client").$Enums.Role;
+        isActive: boolean;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
     login(dto: {
         email: string;
         password: string;

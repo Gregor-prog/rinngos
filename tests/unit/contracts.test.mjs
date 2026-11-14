@@ -19,6 +19,13 @@ test('contact contract normalizes email and never forwards injected privileges',
   assert.deepEqual(submission.data, { fullName: 'Visitor', email: 'visitor@example.org', message: 'Hello' });
   assert.equal(submission.endpoint, 'contact');
 });
+test('volunteer requests preserve affiliation in the Secretariat contact workflow', () => {
+  const submission = prepareSubmission('volunteer-registration', { fullName: 'Volunteer', email: 'volunteer@example.org', phone: '+2348000000000', affiliation: 'Community group' });
+  assert.equal(submission.endpoint, 'contact');
+  assert.equal(submission.prefix, 'VOL');
+  assert.equal(submission.data.message, 'Volunteer registration\nAffiliation: Community group');
+  assert.ok(!Object.hasOwn(submission.data, 'affiliation'));
+});
 test('unknown, prototype and incomplete submissions are rejected', () => {
   for (const name of ['unknown', '__proto__', 'constructor']) assert.throws(() => prepareSubmission(name, {}));
   assert.throws(() => prepareSubmission('membership-registration', { orgName: 'Example' }), /required/);

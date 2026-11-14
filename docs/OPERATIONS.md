@@ -12,6 +12,10 @@ In an authorized backend shell, set temporary process-local `BOOTSTRAP_ADMIN_EMA
 
 The existing authenticated API supports administrators; a complete staff dashboard and member account portal are not part of this implementation. Use approved internal API tooling until those products are scoped. Public navigation does not advertise nonexistent portals.
 
+The upstream token-protected HTTP administrator bootstrap is retained and disabled by default. It is enabled only when `ADMIN_BOOTSTRAP_TOKEN` is explicitly configured, and refuses creation after an administrator exists. Prefer the local bootstrap command; remove any temporary HTTP bootstrap token after setup.
+
+Volunteer interest forms use the Secretariat contact workflow. Their affiliation is included in the saved message, and the visitor receives a `VOL-` reference.
+
 ## Content approval
 - Upload approved publication files to an HTTPS document host and create Resource records through the authenticated API. Verify file URLs and permissions.
 - Create confirmed Event records, with actual dates/times, location and capacity. Past events automatically leave registration.
