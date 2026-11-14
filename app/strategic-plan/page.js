@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/strategic-plan' },
   title: 'Strategic Plan | RINNGOS',
   description: '2030 Strategic ambition horizon, goals, and roadmap for civil society in Rivers State.'
 };

@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, IsUrl } from 'class-validator';
 
 export class CreateResourceDto {
   @IsString()
@@ -15,7 +15,7 @@ export class CreateResourceDto {
   @IsNotEmpty()
   description: string;
 
-  @IsString()
+  @IsUrl({ protocols: ['https'], require_protocol: true })
   @IsOptional()
   fileUrl?: string;
 }

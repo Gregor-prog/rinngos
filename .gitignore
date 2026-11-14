@@ -1,3 +1,13 @@
 node_modules
 .next
 .agents
+.env
+.env.*
+!.env.example
+backend/dist/
+*.tsbuildinfo
+.npm-cache/
+test-results/
+playwright-report/
+
+backend/.build/

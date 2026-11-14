@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import FormWrapper from '@/components/FormWrapper';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/feedback' },
   title: 'Feedback Mechanism | RINNGOS',
   description: 'Submit feedback, suggestions, complaints or community reports to RINNGOS Secretariat.'
 };
@@ -39,11 +39,11 @@ export default function FeedbackPage() {
               <div className="field full">
                 <label htmlFor="fbCategory">Feedback Category *</label>
                 <select id="fbCategory" name="category" required>
-                  <option value="General Feedback">General Feedback</option>
-                  <option value="Programme Suggestion">Programme Suggestion</option>
-                  <option value="Membership Enquiry">Membership Enquiry</option>
-                  <option value="Safeguarding / Grievance">Safeguarding / Grievance</option>
-                  <option value="Website Issue">Website Issue</option>
+                  <option value="GENERAL">General Feedback</option>
+                  <option value="PROGRAMME">Programme Suggestion</option>
+                  <option value="MEMBERSHIP">Membership Enquiry</option>
+                  <option value="SAFEGUARDING">Safeguarding / Grievance</option>
+                  <option value="WEBSITE">Website Issue</option>
                 </select>
               </div>
               <div className="field full">

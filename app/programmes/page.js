@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { programs } from '@/lib/data';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/programmes' },
   title: 'Our 10 Programmes | RINNGOS',
   description: 'Explore RINNGOS ten strategic programmes for civil society strengthening and community transformation across Rivers State.'
 };

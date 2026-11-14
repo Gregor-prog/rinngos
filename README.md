@@ -1,56 +1,38 @@
-# RINNGOS Ready-to-Launch Website Package
+# RINNGOS
+Next.js frontend and NestJS/PostgreSQL API for the Rivers Network of NGOs.
 
-This package is a responsive static website for Rivers Network of NGOs (RINNGOS), built with HTML, CSS and vanilla JavaScript.
+The implementation phases and remaining publication/deployment gates are tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 
-## Included
-- Official RINNGOS logo taken from the supplied branding artwork.
-- Responsive homepage and full navigation.
-- Membership registration portal.
-- Ten-programme portfolio.
-- Community Development Plan menu for all 23 Rivers State LGAs.
-- Regulatory and self-regulation policy hub.
-- Training materials and resource library.
-- Sweep Academy page and enrolment form.
-- RINNGOS Clinic AI: client-side knowledge assistant for common NGO/sub-national issues.
-- Annual webinar schedule and registration form.
-- Co-working space booking form.
-- Rimpact/news, team, strategic plan, feedback and contact pages.
-- Privacy, terms and accessibility pages.
-- Sitemap, robots.txt, 404 page and security-oriented Netlify headers.
+## Requirements
+- Node.js 22 LTS or newer; use the same supported Node release in CI and hosting.
+- PostgreSQL, a hosted NestJS service, and separate randomly generated JWT secrets.
+- Install frontend dependencies with `npm ci` and backend dependencies with `npm --prefix backend ci`.
 
-## Forms
-All key forms use Netlify Forms (`data-netlify=true`) and also create a local browser backup when the site is opened directly from a computer for testing. After deployment to Netlify, form submissions appear in the Netlify Forms dashboard.
+## Local development
+1. Copy `.env.example` to `.env.local` and set `API_ORIGIN` to your NestJS server origin, without an API path.
+2. Copy `backend/.env.example` to `backend/.env`. Set `DATABASE_URL` and two different random JWT secrets, each at least 32 characters. Generate each value separately with `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"`.
+3. In `backend`, run `npm run prisma:generate` and `npm run prisma:deploy` against a new development database.
+4. Run `npm --prefix backend run start:dev`, then `npm run dev`. The frontend uses port 3002; the API uses port 4000.
+5. Bootstrap the first administrator with `npm --prefix backend run admin:bootstrap` using the process-local variables described in [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
-Forms included:
-1. Membership Registration
-2. Webinar Registration
-3. Sweep Academy Enrolment
-4. Co-Working Booking
-5. Feedback Mechanism
-6. Contact / Partnership Enquiry
+## Verification
+- `npm run lint` — JavaScript/React checks.
+- `npm test` — submission contract, event date and navigation checks.
+- `npm run build` — production frontend build.
+- `npm --prefix backend test` — backend build plus API privacy/validation/permission regression tests using an isolated Prisma test double.
+- `npm run test:e2e` — desktop/mobile browser flows against an isolated fixture API. Install the browser first with `npx playwright install chromium`, or set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to a local Chromium executable.
+- Real PostgreSQL concurrency, migration, persistence, backup and email delivery still require staging acceptance.
 
-## Launch on Netlify
-1. Create a Netlify account.
-2. Drag the entire unzipped `rinngos-launch` folder into Netlify Drop, or connect the folder to a Git repository.
-3. In the Netlify dashboard, confirm that Forms are enabled and submit a test form.
-4. Connect `www.rinngos.org` under Domain Management and update DNS records as instructed by Netlify.
-5. Enable HTTPS (Netlify normally provisions this automatically).
+## Forms and content
+The website posts to its own allowlisted API routes, which call NestJS. Success is displayed only after the API returns a saved record ID. The displayed reference contains that ID. Browser storage is never used to retain submissions; legacy copies are removed when their forms load. Native Netlify Forms is no longer used.
 
-## Before public launch
-- Confirm the official public email(s), address and phone numbers.
-- Add verified leadership names/photos to `team.html`.
-- Replace webinar registration-only workflow with actual Zoom/Teams links when available.
-- Upload downloadable official PDFs and link them from `resources.html` if required.
-- Have the Secretariat review privacy, terms and regulatory wording.
-- If you want a true generative AI Clinic, connect `clinic-ai.html` to a secure server-side AI endpoint. The included Clinic is fully functional for a curated knowledge base but does not call an external AI service.
+Events, resources and Clinic guidance have one source: the API database. Empty and unavailable states are explicit. There are no fabricated event dates, publication downloads, leadership identities or impact totals. An event retry using the same email returns its original reference; event registrations enforce capacity within a serializable transaction. Co-working submissions request availability; they do not reserve a room automatically.
 
-## Contact configured in website
-- Phone: +234 803 340 2265
-- Email: info@rinngos.org
-- Website: www.rinngos.org
-- Facebook: https://www.facebook.com/Riversnetworkofngos
+The Clinic searches curated entries and does not call a generative model. Administrators must review guidance, include source links and review dates in answer text, and keep entries current. Membership lookup exposes only approved/revalidated organisation names, acronyms, LGA, thematic area and status; applicant contact details and attendee lists require administrator authentication.
 
+## Deployment
+The frontend can deploy using the existing Netlify configuration or another Next.js-compatible host. Set server-side `API_ORIGIN` to the HTTPS backend origin and `SITE_URL` to the canonical website origin. Do not expose database credentials or JWT secrets through `NEXT_PUBLIC_` variables.
 
+The backend is deployed separately: `npm ci`, `npm run prisma:generate`, `npm run build`, `npm run prisma:deploy`, then `npm run start:prod`. Production uses `.build`; the legacy tracked `dist` directory is not used. Restrict CORS to trusted website origins and configure rate limits for the reverse-proxy topology. A shared frontend proxy can otherwise aggregate visitor traffic into one backend rate-limit bucket.
 
-## Partnership page
-The primary navigation now includes **Partner With Us**, with a Netlify-enabled partnership enquiry form. The previous Partner With Us page remains in the package as an optional support page but is no longer part of the main navigation.
+No confirmation email transport is configured. The on-screen reference confirms receipt; setting up a transactional email provider, approved templates and delivery monitoring is a separate release dependency.

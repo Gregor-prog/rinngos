@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/training-materials' },
   title: 'Training Materials | RINNGOS',
   description: 'Access NGO training materials, governance toolkits, proposal development guides, and capacity-building resources.'
 };

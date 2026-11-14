@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/news' },
   title: 'News & Rimpact | RINNGOS',
   description: 'Rimpact newsletter edition, civil-society updates, leadership news and sector developments in Rivers State.'
 };
@@ -23,18 +23,19 @@ export default function NewsPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section id="rimpact" className="section">
         <div className="container">
+          <p className="notice">These publication topics are awaiting verified articles, issue dates and approved files. Published materials will be available in the <Link href="/resources">resource library</Link>.</p>
           <div className="grid-2">
             <article className="card news-card">
               <div className="news-thumb">Rimpact Conference</div>
               <div>
-                <span className="badge">Special Edition</span>
+                <span className="badge">Planned publication</span>
                 <h3 style={{ margin: '8px 0', color: '#083b75' }}>
                   RINNGOS 90-Day Implementation Agenda & Self-Regulation Drive
                 </h3>
                 <p>
-                  Delegates from across 23 LGAs convene in Port Harcourt to adopt the unified code of conduct, capacity building framework and policy advocacy roadmap for civil society in Rivers State.
+                  A planned publication covering NGO harmonisation, capacity building and a coordinated policy advocacy roadmap.
                 </p>
               </div>
             </article>
@@ -42,12 +43,12 @@ export default function NewsPage() {
             <article className="card news-card">
               <div className="news-thumb">Community Plans</div>
               <div>
-                <span className="badge">Development Framework</span>
+                <span className="badge">Planned publication</span>
                 <h3 style={{ margin: '8px 0', color: '#083b75' }}>
-                  Participatory Community Development Planning Framework Unveiled
+                  Participatory Community Development Planning
                 </h3>
                 <p>
-                  A baseline framework for grassroots priority setting, community project design and local government partnership engagement launched for state-wide rollout.
+                  A planned learning brief on grassroots priority setting, community project design and local government partnerships.
                 </p>
               </div>
             </article>

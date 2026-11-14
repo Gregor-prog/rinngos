@@ -21,6 +21,12 @@ export class EventsController {
   }
 
   @Roles(Role.SUPER_ADMIN, Role.SECRETARIAT_ADMIN)
+  @Get(':id/registrations')
+  registrations(@Param('id') id: string) {
+    return this.eventsService.registrations(id);
+  }
+
+  @Roles(Role.SUPER_ADMIN, Role.SECRETARIAT_ADMIN)
   @Post()
   create(@Body() dto: CreateEventDto) {
     return this.eventsService.create(dto);

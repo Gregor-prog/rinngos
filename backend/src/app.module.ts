@@ -5,6 +5,7 @@ import { CacheModule } from '@nestjs/cache-manager';
 import { APP_GUARD } from '@nestjs/core';
 
 import configuration from './config/configuration';
+import { HealthController } from './health.controller';
 import { PrismaModule } from './modules/prisma/prisma.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { MembershipsModule } from './modules/memberships/memberships.module';
@@ -52,6 +53,7 @@ import { RolesGuard } from './common/guards/roles.guard';
     FeedbackModule,
     ContactModule,
   ],
+  controllers: [HealthController],
   providers: [
     {
       provide: APP_GUARD,

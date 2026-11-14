@@ -1,134 +1,26 @@
 import Link from 'next/link';
 import FormWrapper from '@/components/FormWrapper';
+import { publicCollection } from '@/lib/api-server';
+import { splitEvents, eventDate } from '@/lib/events';
 
-export const metadata = {
-  title: 'Webinars & Co-Working | RINNGOS',
-  description: 'Annual webinar learning calendar and co-working space booking for RINNGOS members.'
-};
+export const dynamic = 'force-dynamic';
+export const metadata = { alternates: { canonical: '/webinars' }, title: 'Events & Co-Working | RINNGOS', description: 'Confirmed learning events and co-working booking requests.' };
 
-export default function WebinarsPage() {
-  return (
-    <main>
-      <section className="page-hero">
-        <div className="container">
-          <div className="breadcrumbs">
-            <Link href="/">Home</Link> / Webinars & Events
-          </div>
-          <span className="eyebrow" style={{ color: '#168a44' }}>
-            Events & Learning Calendar
-          </span>
-          <h1>Annual Webinar Schedule & Co-Working Booking</h1>
-          <p>
-            Connect with virtual learning sessions, expert discussions and book co-working facilities at the RINNGOS Secretariat.
-          </p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="section-title">
-            <span>Upcoming Sessions</span>
-            <h2>Annual Webinar Schedule</h2>
-          </div>
-
-          <div className="schedule">
-            <div className="schedule-item">
-              <div className="datebox">
-                FEB<strong>15</strong>
-              </div>
-              <div>
-                <h3 style={{ margin: '0 0 4px', color: '#083b75' }}>NGO Governance & CAC Compliance in 2026</h3>
-                <p style={{ margin: 0, color: 'var(--muted)' }}>Annual returns, board resolutions, trustee documentation and CAMA compliance standards.</p>
-              </div>
-              <a className="btn btn-green" href="#webinar-register">Register</a>
-            </div>
-
-            <div className="schedule-item">
-              <div className="datebox">
-                APR<strong>22</strong>
-              </div>
-              <div>
-                <h3 style={{ margin: '0 0 4px', color: '#083b75' }}>Extractive Justice & Community Rights Framework</h3>
-                <p style={{ margin: 0, color: 'var(--muted)' }}>Understanding Host Community Development Trusts under PIA and advocacy strategies.</p>
-              </div>
-              <a className="btn btn-green" href="#webinar-register">Register</a>
-            </div>
-
-            <div className="schedule-item">
-              <div className="datebox">
-                JUN<strong>10</strong>
-              </div>
-              <div>
-                <h3 style={{ margin: '0 0 4px', color: '#083b75' }}>Proposal Development & Grant Mobilisation</h3>
-                <p style={{ margin: 0, color: 'var(--muted)' }}>Logframe design, budgeting for donors, risk management and proposal submission.</p>
-              </div>
-              <a className="btn btn-green" href="#webinar-register">Register</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="webinar-register" className="section alt">
-        <div className="container">
-          <div className="grid-2">
-            <div>
-              <div className="section-title">
-                <span>Registration</span>
-                <h2>Webinar Registration</h2>
-              </div>
-              <FormWrapper name="webinar-registration" className="card">
-                <div className="form-grid">
-                  <div className="field full">
-                    <label htmlFor="wName">Full Name *</label>
-                    <input id="wName" name="fullName" required placeholder="Full Name" />
-                  </div>
-                  <div className="field full">
-                    <label htmlFor="wEmail">Email Address *</label>
-                    <input id="wEmail" type="email" name="email" required placeholder="name@domain.org" />
-                  </div>
-                  <div className="field full">
-                    <label htmlFor="wSession">Select Webinar Session *</label>
-                    <select id="wSession" name="session" required>
-                      <option value="Feb 15: NGO Governance & CAC Compliance">Feb 15: NGO Governance & CAC Compliance</option>
-                      <option value="Apr 22: Extractive Justice & Community Rights">Apr 22: Extractive Justice & Community Rights</option>
-                      <option value="Jun 10: Proposal Development & Grant Mobilisation">Jun 10: Proposal Development & Grant Mobilisation</option>
-                    </select>
-                  </div>
-                </div>
-                <div style={{ marginTop: '16px' }}>
-                  <button type="submit" className="btn btn-green">Submit Registration →</button>
-                </div>
-              </FormWrapper>
-            </div>
-
-            <div>
-              <div className="section-title">
-                <span>Secretariat Facility</span>
-                <h2>Co-Working Space Booking</h2>
-              </div>
-              <FormWrapper name="coworking-booking" className="card">
-                <div className="form-grid">
-                  <div className="field full">
-                    <label htmlFor="cName">Full Name / Organisation *</label>
-                    <input id="cName" name="fullName" required placeholder="Full Name / Org" />
-                  </div>
-                  <div className="field full">
-                    <label htmlFor="cEmail">Email Address *</label>
-                    <input id="cEmail" type="email" name="email" required placeholder="email@domain.org" />
-                  </div>
-                  <div className="field full">
-                    <label htmlFor="cDate">Preferred Date *</label>
-                    <input id="cDate" type="date" name="date" required />
-                  </div>
-                </div>
-                <div style={{ marginTop: '16px' }}>
-                  <button type="submit" className="btn btn-blue">Request Booking →</button>
-                </div>
-              </FormWrapper>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+export default async function WebinarsPage() {
+  const { items, unavailable } = await publicCollection('events');
+  const { upcoming, past } = splitEvents(items);
+  return <main>
+    <section className="page-hero"><div className="container"><div className="breadcrumbs"><Link href="/">Home</Link> / Events & Co-Working</div><h1>Webinars, Events & Co-Working</h1><p>Register for confirmed events or request a co-working date at the Secretariat. All times are shown in West Africa Time.</p></div></section>
+    <section className="section"><div className="container"><h2>Upcoming Events</h2>
+      {unavailable ? <p className="notice">The event calendar is temporarily unavailable. Please try again later or contact the Secretariat.</p> : upcoming.length ? <div className="schedule">{upcoming.map((event) => <article className="schedule-item" key={event.id}><div><h3>{event.title}</h3><p><time dateTime={event.date}>{eventDate(event.date)}</time> · {event.location}</p><p>{event.description}</p>{event.capacity && <p>Capacity: {event.capacity} places</p>}</div><a className="btn btn-green" href="#webinar-register">Register</a></article>)}</div> : <p className="notice">No upcoming events are published. Please check back for confirmed dates.</p>}
+    </div></section>
+    <section id="webinar-register" className="section alt"><div className="container grid-2"><div><h2>Event Registration</h2>
+      {upcoming.length > 0 && !unavailable ? <FormWrapper name="webinar-registration">
+        <div className="form-grid"><div className="field full"><label htmlFor="wName">Full Name *</label><input id="wName" name="fullName" autoComplete="name" required /></div><div className="field full"><label htmlFor="wEmail">Email Address *</label><input id="wEmail" type="email" name="email" autoComplete="email" spellCheck={false} required /></div><div className="field full"><label htmlFor="wSession">Select Event *</label><select id="wSession" name="eventId" required defaultValue=""><option value="" disabled>Choose a confirmed event</option>{upcoming.map((event) => <option key={event.id} value={event.id}>{event.title} — {eventDate(event.date)}</option>)}</select></div></div><button type="submit" className="btn btn-green">Submit Registration</button>
+      </FormWrapper> : <p>Registration opens when a confirmed upcoming event is published. <Link href="/contact">Ask about future sessions</Link>.</p>}
+    </div><div><h2>Co-Working Booking Request</h2><p>Submit a preferred date. The Secretariat will confirm availability before your booking is final.</p>
+      <FormWrapper name="coworking-booking"><div className="form-grid"><div className="field full"><label htmlFor="cName">Full Name / Organisation *</label><input id="cName" name="fullName" autoComplete="name" required /></div><div className="field full"><label htmlFor="cEmail">Email Address *</label><input id="cEmail" type="email" name="email" autoComplete="email" spellCheck={false} required /></div><div className="field full"><label htmlFor="cDate">Preferred Date *</label><input id="cDate" type="date" name="date" min={new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Lagos', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())} required /></div></div><button type="submit" className="btn btn-blue">Request Booking</button></FormWrapper>
+    </div></div></section>
+    <section id="past" className="section"><div className="container"><h2>Past Events & Recordings</h2>{past.length ? past.map((event) => <article className="card" key={event.id}><h3>{event.title}</h3><time dateTime={event.date}>{eventDate(event.date)}</time><p>{event.description}</p><p>Recordings are listed in the resource library when approved for publication.</p><Link href={'/resources?q=' + encodeURIComponent(event.title)}>Find related resources →</Link></article>) : <p>No past events are published yet.</p>}</div></section>
+  </main>;
 }

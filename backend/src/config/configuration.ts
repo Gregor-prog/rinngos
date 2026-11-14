@@ -1,4 +1,13 @@
-export default () => ({
+export default () => {
+  const secret = process.env.JWT_SECRET;
+  const refreshSecret = process.env.JWT_REFRESH_SECRET;
+  if (!secret || !refreshSecret || secret.length < 32 || refreshSecret.length < 32 || secret === refreshSecret || /rinngos_|change.?me|example/i.test(secret + refreshSecret)) {
+    throw new Error('Set distinct JWT_SECRET and JWT_REFRESH_SECRET values of at least 32 characters. Generate random values; example secrets are not accepted.');
+  }
+  if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required.');
+  const origins = (process.env.CORS_ORIGIN || 'http://localhost:3002,http://localhost:3001').split(',').map((value) => value.trim()).filter(Boolean);
+  if (origins.includes('*')) throw new Error('CORS_ORIGIN must list explicit trusted origins.');
+  return ({
   port: parseInt(process.env.PORT || '4000', 10),
   database: {
     url: process.env.DATABASE_URL,
@@ -9,9 +18,9 @@ export default () => ({
     password: process.env.REDIS_PASSWORD || '',
   },
   jwt: {
-    secret: process.env.JWT_SECRET || 'rinngos_super_secret_jwt_key_2026',
+    secret,
     expiresIn: process.env.JWT_EXPIRATION || '1d',
-    refreshSecret: process.env.JWT_REFRESH_SECRET || 'rinngos_refresh_secret_key_2026',
+    refreshSecret,
     refreshExpiresIn: process.env.JWT_REFRESH_EXPIRATION || '7d',
   },
   throttler: {
@@ -19,6 +28,7 @@ export default () => ({
     limit: parseInt(process.env.THROTTLE_LIMIT || '60', 10),
   },
   cors: {
-    origin: (process.env.CORS_ORIGIN || 'http://localhost:3000,http://localhost:4000').split(','),
+    origin: origins,
   },
-});
+  });
+};

@@ -1,5 +1,9 @@
 import Link from 'next/link';
 import HeroSection from '@/components/HeroSection';
+import UpcomingEvent from '@/components/UpcomingEvent';
+import { programs } from '@/lib/data';
+
+export const dynamic = 'force-dynamic';
 import {
   ArrowRightIcon,
   UsersIcon,
@@ -17,35 +21,16 @@ import {
   BotIcon
 } from '@/components/Icons';
 
-export const metadata = {
-  title: 'Rivers Network of NGOs (RINNGOS) | Official Portal',
-  description: 'Apex coordinating coalition uniting civil society organisations, influencing state development policy, and empowering communities across all 23 LGAs of Rivers State.'
+export const metadata = { alternates: { canonical: '/' },
+  title: 'Rivers Network of NGOs (RINNGOS) | NGO Network',
+  description: 'A network supporting civil society organisations, community planning and partnerships across Rivers State.'
 };
 
 export default function HomePage() {
-  const programmes = [
-    { num: 1, title: 'NGO Capacity Building', icon: UsersIcon, href: '/programmes#p1' },
-    { num: 2, title: 'Self-Regulation & Harmonisation', icon: ScaleIcon, href: '/programmes#p2' },
-    { num: 3, title: 'Extractive Justice', icon: LeafIcon, href: '/programmes#p3' },
-    { num: 4, title: 'Policy Advocacy & Reform', icon: FileTextIcon, href: '/programmes#p4' },
-    { num: 5, title: 'Environmental Sustainability & Climate Action', icon: TreeIcon, href: '/programmes#p6' },
-    { num: 6, title: 'Social Inclusion & Community Development', icon: HeartHandshakeIcon, href: '/programmes#p7' },
-    { num: 7, title: 'Knowledge Sharing & Research', icon: LightbulbIcon, href: '/programmes#p8' },
-    { num: 8, title: 'Digital Transformation & Innovation', icon: CogsIcon, href: '/programmes#p10' },
-    { num: 9, title: 'Monitoring, Evaluation & Accountability', icon: TrendingUpIcon, href: '/programmes#p9' },
-    { num: 10, title: 'Partnerships & Resource Mobilisation', icon: HandshakeIcon, href: '/programmes#p9' }
-  ];
+  const icons = [UsersIcon, ScaleIcon, LeafIcon, FileTextIcon, HeartHandshakeIcon, TreeIcon, HeartHandshakeIcon, LightbulbIcon, HandshakeIcon, CogsIcon];
+  const programmes = programs.map((program, index) => ({ num: Number(program[0]), title: program[1], icon: icons[index], href: '/programmes#p' + program[0] }));
 
-  const partners = [
-    { name: 'European Union', sub: 'EU-ACT Programme', type: 'eu' },
-    { name: 'British Council', sub: 'Civil Society Support', type: 'bc' },
-    { name: 'EGLAI', sub: 'Ethics & Good Leadership', type: 'eglai' },
-    { name: 'International IDEA', sub: 'Democracy & Electoral', type: 'idea' },
-    { name: 'EDSI', sub: 'Economic Development', type: 'edsi' },
-    { name: 'SWEEP ACADEMY', sub: 'Practitioner Learning', type: 'sweep' },
-    { name: 'Federal Government', sub: 'Of Nigeria', type: 'fgn' },
-    { name: 'Rivers State Govt', sub: 'Civil Society Liaison', type: 'rsg' }
-  ];
+
 
   return (
     <main className="ref-main">
@@ -110,24 +95,24 @@ export default function HomePage() {
                 </p>
               </div>
               <Link href="/community-plans" className="btn-portal-outline">
-                <span>View LGA Plans</span>
+                <span>Explore the LGA Framework</span>
                 <ArrowRightIcon size={14} />
               </Link>
             </div>
 
-            {/* Portal 2: RINNGOS Clinic AI */}
+            {/* Portal 2: RINNGOS Clinic */}
             <div className="ref-portal-card">
               <div className="ref-portal-icon blue-robot">
                 <BotIcon size={40} className="robot-svg" />
               </div>
               <div className="ref-portal-content">
-                <h3>RINNGOS Clinic AI</h3>
+                <h3>RINNGOS Clinic</h3>
                 <p>
-                  Get instant guidance on NGO registration, compliance, funding opportunities, policies and more at the sub-national level.
+                  Find curated guidance on NGO operations and policy, or ask the Secretariat for support.
                 </p>
               </div>
               <Link href="/clinic-ai" className="btn-portal-solid">
-                <span>Chat with RINNGOS Clinic AI</span>
+                <span>Ask RINNGOS Clinic</span>
                 <ArrowRightIcon size={14} />
               </Link>
             </div>
@@ -140,7 +125,7 @@ export default function HomePage() {
               <div className="ref-portal-content">
                 <h3>Sweep Academy</h3>
                 <p>
-                  Professional training, short courses and certification for NGOs, CSOs and development practitioners.
+                  Explore proposed learning tracks and register interest in training for NGOs, CSOs and development practitioners.
                 </p>
               </div>
               <Link href="/sweep-academy" className="btn-portal-solid">
@@ -181,16 +166,16 @@ export default function HomePage() {
                   <div className="rimpact-cover-mini">
                     <span className="cover-title">RINNGOS</span>
                     <span className="cover-sub">Rimpact</span>
-                    <span className="cover-edition">Special Conference Edition</span>
+                    <span className="cover-edition">Publication updates</span>
                   </div>
                 </div>
                 <div className="ref-news-details">
-                  <h4>Rimpact - Conference Edition Now Available</h4>
+                  <h4>Rimpact Publications</h4>
                   <p>
-                    Highlights, outcomes and next steps from the RINNGOS Conference on NGO Harmonisation and Sustainable Development in Rivers State.
+                    Approved newsletters and network updates will be linked as they become available.
                   </p>
                   <div className="ref-news-links">
-                    <Link href="/news">Read the Newsletter →</Link>
+                    <Link href="/news">View Publication Updates →</Link>
                     <Link href="/news" className="more-link">More News →</Link>
                   </div>
                 </div>
@@ -200,49 +185,26 @@ export default function HomePage() {
             {/* Column 2: Upcoming Webinars & Events */}
             <div className="ref-info-card">
               <span className="ref-info-kicker">Upcoming Webinars & Events</span>
-              <div className="ref-webinar-body">
-                <div className="ref-calendar-badge">
-                  <span className="cal-day">15</span>
-                  <span className="cal-month">OCT 2026</span>
-                </div>
-                <div className="ref-webinar-details">
-                  <h4>NGO Harmonisation Webinar Series</h4>
-                  <p className="webinar-topic">Extractive Justice and Collective Impact.</p>
-                  <div className="webinar-meta">
-                    <div className="meta-row">
-                      <span className="meta-icon">💻</span>
-                      <span>Online (Zoom)</span>
-                    </div>
-                    <div className="meta-row">
-                      <span className="meta-icon">⏰</span>
-                      <span>10:00 AM (WAT)</span>
-                    </div>
-                  </div>
-                  <Link href="/webinars" className="ref-text-link">
-                    <span>View Full Webinar Schedule</span>
-                    <ArrowRightIcon size={14} />
-                  </Link>
-                </div>
-              </div>
+              <UpcomingEvent />
             </div>
 
             {/* Column 3: Opportunities */}
             <div className="ref-info-card">
-              <span className="ref-info-kicker">Opportunities</span>
+              <span className="ref-info-kicker">Learning & Support</span>
               <div className="ref-opp-body">
                 <div className="ref-opp-icon">
                   <BriefcaseIcon size={34} />
                 </div>
                 <div className="ref-opp-details">
                   <ul className="ref-opp-list">
-                    <li>Grants and Funding Calls</li>
-                    <li>Job Vacancies</li>
-                    <li>Consultancies</li>
+                    <li>Governance guidance</li>
+                    <li>Membership support</li>
+                    <li>Community planning</li>
                     <li>Training Opportunities</li>
-                    <li>Volunteering</li>
+                    <li>Partnership enquiries</li>
                   </ul>
                   <Link href="/resources" className="ref-text-link">
-                    <span>View All Opportunities</span>
+                    <span>Find Learning Resources</span>
                     <ArrowRightIcon size={14} />
                   </Link>
                 </div>
@@ -252,162 +214,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Our Impact Section */}
-      <section className="ref-section ref-impact-section" id="impact">
-        <div className="container">
-          <div className="ref-impact-grid">
-            {/* Left Featured Impact Banner */}
-            <div className="ref-impact-featured">
-              <div className="ref-impact-featured-overlay" />
-              <div className="ref-impact-featured-content">
-                <span className="impact-kicker">Our Impact</span>
-                <h3>Stronger Communities. Brighter Futures. Real Change.</h3>
-                <Link href="/about" className="btn-impact-view">
-                  <span>View Our Impact</span>
-                  <ArrowRightIcon size={14} />
-                </Link>
-              </div>
-            </div>
-
-            {/* Right 4 Impact Stats */}
-            <div className="ref-impact-stats-grid">
-              <div className="ref-stat-card">
-                <div className="stat-icon-wrap">
-                  <UsersIcon size={26} />
-                </div>
-                <strong className="stat-num">500,000+</strong>
-                <span className="stat-label">People reached</span>
-                <small className="stat-sub">(through members & programmes)</small>
-              </div>
-
-              <div className="ref-stat-card">
-                <div className="stat-icon-wrap">
-                  <HeartHandshakeIcon size={26} />
-                </div>
-                <strong className="stat-num">200+</strong>
-                <span className="stat-label">Community initiatives supported</span>
-              </div>
-
-              <div className="ref-stat-card">
-                <div className="stat-icon-wrap">
-                  <HandshakeIcon size={26} />
-                </div>
-                <strong className="stat-num">50+</strong>
-                <span className="stat-label">Strategic partnerships</span>
-              </div>
-
-              <div className="ref-stat-card">
-                <div className="stat-icon-wrap">
-                  <TrendingUpIcon size={26} />
-                </div>
-                <strong className="stat-num">75+</strong>
-                <span className="stat-label">Policy engagements and advocacy actions</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Our Partners Section */}
-      <section className="ref-section ref-partners-section">
-        <div className="container">
-          <div className="ref-section-header">
-            <div className="ref-header-text">
-              <h2 className="ref-section-title">Our Partners</h2>
-              <p className="ref-section-subtitle">
-                Working together for a more inclusive and prosperous Rivers State.
-              </p>
-            </div>
-            <Link href="/partner-with-us" className="btn-ref-viewall-navy">
-              <span>View All Partners</span>
-              <ArrowRightIcon size={15} />
-            </Link>
-          </div>
-
-          <div className="ref-partners-grid">
-            {partners.map((pt, idx) => (
-              <div key={idx} className="ref-partner-badge">
-                <div className="partner-logo-mark">
-                  {pt.type === 'eu' && (
-                    <img
-                      src="/assets/img/partners/eu-act.svg"
-                      alt="European Union EU-ACT"
-                      className="partner-logo-img logo-eu"
-                    />
-                  )}
-                  {pt.type === 'bc' && (
-                    <img
-                      src="/assets/img/partners/british-council.svg"
-                      alt="British Council"
-                      className="partner-logo-img logo-bc"
-                    />
-                  )}
-                  {pt.type === 'eglai' && (
-                    <img
-                      src="/assets/img/partners/eglai.svg"
-                      alt="EGLAI Ethics &amp; Leadership"
-                      className="partner-logo-img logo-eglai"
-                    />
-                  )}
-                  {pt.type === 'idea' && (
-                    <img
-                      src="/assets/img/partners/international-idea-lockup.svg"
-                      alt="International IDEA"
-                      className="partner-logo-img logo-idea"
-                    />
-                  )}
-                  {pt.type === 'edsi' && (
-                    <img
-                      src="/assets/img/partners/edsi.png"
-                      alt="Centre for Development Support Initiatives / EDSI"
-                      className="partner-logo-img logo-edsi"
-                    />
-                  )}
-                  {pt.type === 'sweep' && (
-                    <div className="partner-composite-box">
-                      <img
-                        src="/assets/img/partners/sweep-academy.png"
-                        alt="SWEEP Academy"
-                        className="partner-icon-img"
-                      />
-                      <div className="partner-text-stack">
-                        <strong className="sweep-brand-text">SWEEP</strong>
-                        <small className="sweep-sub-text">ACADEMY</small>
-                      </div>
-                    </div>
-                  )}
-                  {pt.type === 'fgn' && (
-                    <div className="partner-composite-box">
-                      <img
-                        src="/assets/img/partners/nigeria-coat-of-arms.svg"
-                        alt="Federal Government of Nigeria"
-                        className="partner-icon-img coat-arms-img"
-                      />
-                      <div className="partner-text-stack">
-                        <strong>Federal Government</strong>
-                        <small>of Nigeria</small>
-                      </div>
-                    </div>
-                  )}
-                  {pt.type === 'rsg' && (
-                    <div className="partner-composite-box">
-                      <img
-                        src="/assets/img/partners/rivers-state-government.png"
-                        alt="Rivers State Government"
-                        className="partner-icon-img rsg-crest-img"
-                      />
-                      <div className="partner-text-stack">
-                        <strong>Rivers State</strong>
-                        <small>Government</small>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <section className="ref-section ref-impact-section" id="impact"><div className="container"><h2 className="ref-section-title">Our Impact Approach</h2><p>RINNGOS works towards stronger organisations, inclusive community planning and collective advocacy. Verified results, reporting periods and supporting publications will be added after Secretariat review.</p><div className="grid-3"><article className="card"><h3>Stronger Organisations</h3><p>Governance, learning and practical support for NGO teams.</p><Link href="/membership">Explore membership →</Link></article><article className="card"><h3>Community Participation</h3><p>A proposed participatory planning framework for all 23 Rivers State LGAs.</p><Link href="/community-plans">Explore the framework →</Link></article><article className="card"><h3>Shared Accountability</h3><p>Policy dialogue, peer learning and feedback channels.</p><Link href="/feedback">Share feedback →</Link></article></div></div></section>
+      <section className="ref-section ref-partners-section"><div className="container"><h2 className="ref-section-title">Build Partnerships With RINNGOS</h2><p>Work with the network on capacity building, community planning, research and advocacy.</p><Link href="/partner-with-us" className="btn btn-green">Discuss a Partnership →</Link></div></section>
     </main>
   );
 }

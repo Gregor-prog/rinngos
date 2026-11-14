@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/terms' },
   title: 'Terms of Use | RINNGOS',
   description: 'Terms and conditions for using RINNGOS website and member services.'
 };

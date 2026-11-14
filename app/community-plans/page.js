@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { lgas } from '@/lib/data';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/community-plans' },
   title: 'Community Development Plans | RINNGOS',
   description: 'Participatory Community Development Plan (CDP) framework across all 23 Local Government Areas in Rivers State.'
 };
@@ -63,14 +63,15 @@ export default function CommunityPlansPage() {
         <div className="container">
           <div className="section-title">
             <span>23 LGAs Portfolio</span>
-            <h2>Local Government Areas Covered</h2>
+            <h2>Local Government Areas in the Proposed Framework</h2>
+            <p>LGA-specific approved plans have not yet been published. These cards describe planning coverage.</p>
           </div>
           <div className="lga-grid">
             {lgas.map((name, i) => (
               <article key={name} className="lga-card">
                 <span className="badge">LGA {String(i + 1).padStart(2, '0')}</span>
                 <h3>{name}</h3>
-                <small>Proposed Community Development Plan framework: baseline, priorities, stakeholder map & projects.</small>
+                <span className="badge">Proposed — plan awaiting publication</span><p>Baseline, priorities, stakeholder map and project proposals will be added after review.</p><Link href="/contact" className="ref-text-link">Ask about this LGA plan →</Link>
               </article>
             ))}
           </div>

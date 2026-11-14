@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/about' },
   title: 'About Us | RINNGOS',
   description: 'Learn about Rivers Network of NGOs (RINNGOS), our vision, mission, strategic pathway and core values.'
 };

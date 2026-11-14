@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import FormWrapper from '@/components/FormWrapper';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/sweep-academy' },
   title: 'Sweep Academy | RINNGOS',
   description: 'Sweep Academy capacity building platform for NGO professionals, development practitioners and community leaders.'
 };
@@ -24,11 +24,11 @@ export default function SweepAcademyPage() {
         </div>
       </section>
 
-      <section className="section alt">
+      <section id="courses" className="section alt">
         <div className="container">
           <div className="section-title">
             <span>Course Modules</span>
-            <h2>Available Learning Tracks</h2>
+            <h2>Proposed Learning Tracks</h2>
           </div>
           <div className="grid-3">
             <article className="card">
@@ -56,7 +56,7 @@ export default function SweepAcademyPage() {
         <div className="container">
           <div className="section-title">
             <span>Enrolment</span>
-            <h2>Enrol in Sweep Academy</h2>
+            <h2>Register Training Interest</h2><p>Share your preferred track. The Secretariat will confirm schedules, availability and any fees before enrolment.</p>
           </div>
 
           <FormWrapper name="sweep-academy-enrolment">
@@ -72,16 +72,16 @@ export default function SweepAcademyPage() {
 
               <div className="field">
                 <label htmlFor="email">Email Address *</label>
-                <input id="email" type="email" name="email" required placeholder="name@domain.org" />
+                <input id="email" type="email" name="email" autoComplete="email" spellCheck={false} required placeholder="name@domain.org" />
               </div>
               <div className="field">
                 <label htmlFor="phone">Phone Number *</label>
-                <input id="phone" type="tel" name="phone" required placeholder="+234..." />
+                <input id="phone" type="tel" name="phone" autoComplete="tel" required placeholder="+234..." />
               </div>
 
               <div className="field full">
                 <label htmlFor="track">Select Preferred Learning Track *</label>
-                <select id="track" name="track" required>
+                <select id="track" name="trackName" required>
                   <option value="NGO Leadership & Governance">NGO Leadership & Governance</option>
                   <option value="Proposal & Grant Writing">Proposal & Grant Writing</option>
                   <option value="M&E and Data Systems">M&E and Data Systems</option>
@@ -91,7 +91,7 @@ export default function SweepAcademyPage() {
 
             <div style={{ marginTop: '20px' }}>
               <button type="submit" className="btn btn-green">
-                Submit Enrolment Request →
+                Send Training Interest →
               </button>
             </div>
           </FormWrapper>

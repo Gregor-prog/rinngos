@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import FormWrapper from '@/components/FormWrapper';
+import { lgas } from '@/lib/data';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/membership' },
   title: 'Membership Registration | RINNGOS',
   description: 'Join the Rivers Network of NGOs (RINNGOS). Submit your organisation’s details to become a registered member.'
 };
@@ -65,7 +66,7 @@ export default function MembershipPage() {
             <div className="form-grid">
               <div className="field">
                 <label htmlFor="orgName">Organisation Name *</label>
-                <input id="orgName" name="orgName" required placeholder="e.g. Rivers Sustainable Future Initiative" />
+                <input id="orgName" name="orgName" autoComplete="organization" required placeholder="e.g. Rivers Sustainable Future Initiative" />
               </div>
               <div className="field">
                 <label htmlFor="acronym">Acronym / Short Name</label>
@@ -74,7 +75,7 @@ export default function MembershipPage() {
 
               <div className="field">
                 <label htmlFor="contactName">Primary Contact Person *</label>
-                <input id="contactName" name="contactName" required placeholder="Full Name" />
+                <input id="contactName" name="contactName" autoComplete="name" required placeholder="Full Name" />
               </div>
               <div className="field">
                 <label htmlFor="contactRole">Designation / Role *</label>
@@ -83,11 +84,11 @@ export default function MembershipPage() {
 
               <div className="field">
                 <label htmlFor="email">Email Address *</label>
-                <input id="email" type="email" name="email" required placeholder="info@yourdomain.org" />
+                <input id="email" type="email" name="email" autoComplete="email" spellCheck={false} required placeholder="info@yourdomain.org" />
               </div>
               <div className="field">
                 <label htmlFor="phone">Phone Number *</label>
-                <input id="phone" type="tel" name="phone" required placeholder="+234..." />
+                <input id="phone" type="tel" name="phone" autoComplete="tel" required placeholder="+234…" />
               </div>
 
               <div className="field">
@@ -100,18 +101,18 @@ export default function MembershipPage() {
                 </select>
               </div>
               <div className="field">
-                <label htmlFor="lga">Primary Operating LGA</label>
-                <input id="lga" name="lga" placeholder="e.g. Port Harcourt, Obio/Akpor, Gokana" />
+                <label htmlFor="lga">Primary Operating LGA *</label>
+                <select id="lga" name="lga" required defaultValue=""><option value="" disabled>Select an LGA</option>{lgas.map((lga) => <option key={lga}>{lga}</option>)}</select>
               </div>
 
               <div className="field full">
-                <label htmlFor="thematic">Primary Thematic Focus Areas</label>
-                <input id="thematic" name="thematic" placeholder="e.g. Climate Action, Governance, Youth Empowerment, Health" />
+                <label htmlFor="thematic">Primary Thematic Focus Areas *</label>
+                <input id="thematic" name="thematic" required placeholder="e.g. Climate Action, Governance, Youth Empowerment, Health" />
               </div>
 
               <div className="field full">
-                <label htmlFor="address">Office Address</label>
-                <textarea id="address" name="address" placeholder="Physical office address in Rivers State..." />
+                <label htmlFor="address">Office Address *</label>
+                <textarea id="address" name="address" autoComplete="street-address" required placeholder="Physical office address in Rivers State…" />
               </div>
             </div>
 

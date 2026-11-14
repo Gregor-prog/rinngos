@@ -1,55 +1,10 @@
 import Link from 'next/link';
 
-export const metadata = {
-  title: 'Regulatory & Self-Regulation Policies | RINNGOS',
-  description: 'Policy hub for NGO compliance, statutory requirements, safeguarding, anti-fraud, financial accountability and self-regulation.'
-};
+export const metadata = { title: 'Policy & Regulatory References | RINNGOS', description: 'Official reference sources and NGO governance topics.', alternates: { canonical: '/regulatory-policies' } };
 
 export default function RegulatoryPoliciesPage() {
-  return (
-    <main>
-      <section className="page-hero">
-        <div className="container">
-          <div className="breadcrumbs">
-            <Link href="/">Home</Link> / Regulatory Policies
-          </div>
-          <span className="eyebrow" style={{ color: '#168a44' }}>
-            Compliance & Standards
-          </span>
-          <h1>Regulatory & Self-Regulation Policy Hub</h1>
-          <p>
-            Promoting transparency, statutory compliance, peer accountability and institutional integrity for civil society in Rivers State.
-          </p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="grid-2">
-            <div className="card">
-              <span className="badge">Statutory Compliance</span>
-              <h3>Key Regulatory Requirements</h3>
-              <p>
-                <strong>1. Corporate Affairs Commission (CAC):</strong> Filing of annual returns, board changes and constitution updates under Part F of CAMA 2020.<br />
-                <strong>2. SCUML / NFIU Compliance:</strong> Registration with the Special Control Unit Against Money Laundering and implementation of AML/CFT policies.<br />
-                <strong>3. Tax Compliance & FIRS:</strong> Tax Identification Number (TIN), Tax Clearance Certificates (TCC) and withholding tax compliance.<br />
-                <strong>4. State & Local Authorisations:</strong> Operational registration with relevant State Ministries, Departments and Agencies (MDAs).
-              </p>
-            </div>
-
-            <div className="card">
-              <span className="badge">Self-Regulation Standards</span>
-              <h3>RINNGOS Code of Ethical Practice</h3>
-              <p>
-                <strong>1. Governance & Leadership:</strong> Active governing boards, clear conflict-of-interest policies and ethical leadership.<br />
-                <strong>2. Financial Integrity:</strong> Transparent accounting, independent audits, public financial reporting and anti-fraud systems.<br />
-                <strong>3. Safeguarding & Protection:</strong> Zero-tolerance policies for exploitation, abuse and harassment in all operations.<br />
-                <strong>4. Responsible Partnerships:</strong> Ethical engagement with host communities, donors, corporate actors and government.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+  return <main><section className="page-hero"><div className="container"><div className="breadcrumbs"><Link href="/">Home</Link> / Policy & References</div><h1>Policy & Regulatory References</h1><p>Use official sources to confirm current requirements for your organisation and ask the Secretariat for a referral where needed.</p></div></section><section className="section"><div className="container grid-2">
+    <article className="card" id="statutory"><span className="badge">Official sources</span><h2>Registration & Tax References</h2><p>Requirements depend on your organisation and activities. Check the current guidance issued by the relevant authority.</p><ul className="reference-list"><li><a href="https://www.cac.gov.ng/" target="_blank" rel="noopener noreferrer">Corporate Affairs Commission — official registry <span className="sr-only">(opens in a new tab)</span></a></li><li><a href="https://selfservice.nrs.gov.ng/" target="_blank" rel="noopener noreferrer">Nigeria Revenue Service — taxpayer services <span className="sr-only">(opens in a new tab)</span></a></li><li><a href="https://www.scuml.org/" target="_blank" rel="noopener noreferrer">SCUML — official guidance <span className="sr-only">(opens in a new tab)</span></a></li></ul><p className="meta">Reference links checked 14 November 2026. External services and requirements may change.</p></article>
+    <article className="card" id="safeguarding"><span className="badge">Governance topics</span><h2>Ethics & Safeguarding</h2><p>Strong NGO systems include board oversight, conflict-of-interest procedures, transparent accounting, safeguarding and responsible partnerships.</p><p>Approved RINNGOS policy documents will be published in the resource library. For sensitive concerns, ask the Secretariat for the appropriate reporting channel before sharing case details.</p><Link href="/resources">View published policies →</Link><p><Link href="/contact">Request guidance or a referral →</Link></p></article>
+  </div></section></main>;
 }

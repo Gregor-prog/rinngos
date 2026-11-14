@@ -1,6 +1,7 @@
-import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException, BadRequestException } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
-import { IsDateString, IsEmail, IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
+import { IsDateString, IsEmail, IsNotEmpty, IsInt, Min, IsOptional, IsString } from 'class-validator';
 
 export class CreateEventDto {
   @IsString()
@@ -18,7 +19,8 @@ export class CreateEventDto {
   @IsOptional()
   location?: string;
 
-  @IsNumber()
+  @IsInt()
+  @Min(1)
   @IsOptional()
   capacity?: number;
 }
@@ -57,29 +59,34 @@ export class EventsService {
   async findOne(id: string) {
     const event = await this.prisma.event.findUnique({
       where: { id },
-      include: { registrations: true },
     });
     if (!event) throw new NotFoundException('Event not found');
     return event;
   }
 
   async register(eventId: string, dto: RegisterEventDto) {
-    await this.findOne(eventId);
-
-    const existing = await this.prisma.eventRegistration.findUnique({
-      where: { eventId_email: { eventId, email: dto.email.toLowerCase() } },
-    });
-
-    if (existing) {
-      throw new ConflictException('Already registered for this event');
+    const email = dto.email.trim().toLowerCase();
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        return await this.prisma.$transaction(async (tx) => {
+          const event = await tx.event.findUnique({ where: { id: eventId } });
+          if (!event) throw new NotFoundException('Event not found');
+          const existing = await tx.eventRegistration.findUnique({ where: { eventId_email: { eventId, email } } });
+          // A retry after a lost response returns the original receipt.
+          if (existing) return { id: existing.id };
+          if (event.date <= new Date()) throw new BadRequestException('Registration for this event has closed.');
+          if (event.capacity !== null && await tx.eventRegistration.count({ where: { eventId } }) >= event.capacity) throw new ConflictException('This event is fully booked.');
+          return tx.eventRegistration.create({ data: { eventId, fullName: dto.fullName, email }, select: { id: true } });
+        }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+      } catch (error) {
+        if ((error?.code === 'P2034' || error?.code === 'P2002') && attempt < 2) continue;
+        throw error;
+      }
     }
+  }
 
-    return this.prisma.eventRegistration.create({
-      data: {
-        eventId,
-        fullName: dto.fullName,
-        email: dto.email.toLowerCase(),
-      },
-    });
+  async registrations(eventId: string) {
+    await this.findOne(eventId);
+    return this.prisma.eventRegistration.findMany({ where: { eventId }, orderBy: { createdAt: 'desc' } });
   }
 }

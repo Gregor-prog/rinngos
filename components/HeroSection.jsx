@@ -1,4 +1,4 @@
-'use client';
+
 
 import Link from 'next/link';
 import {
@@ -17,11 +17,7 @@ export default function HeroSection() {
       <div className="ref-hero-stage">
         {/* Background Image & Overlay */}
         <div className="ref-hero-bg">
-          <img
-            src="/assets/img/rivers-bridge.jpg"
-            alt="Port Harcourt Rivers State Waterfront and Bridge"
-            className="ref-hero-img"
-          />
+<svg className="hero-network" viewBox="0 0 640 440" aria-hidden="true" focusable="false"><g fill="none" stroke="#86efac" strokeWidth="2" opacity=".5"><path d="M90 230 240 100 420 130 550 270 380 360 240 100M90 230 270 260 420 130M270 260 380 360M270 260 550 270" /><circle cx="270" cy="260" r="95" opacity=".3" /><circle cx="270" cy="260" r="150" opacity=".15" /></g><g fill="#d1fae5" stroke="#15803d" strokeWidth="6"><circle cx="90" cy="230" r="14" /><circle cx="240" cy="100" r="18" /><circle cx="420" cy="130" r="13" /><circle cx="550" cy="270" r="18" /><circle cx="380" cy="360" r="14" /><circle cx="270" cy="260" r="28" /></g></svg>
           <div className="ref-hero-gradient-overlay" />
         </div>
 
@@ -71,8 +67,8 @@ export default function HeroSection() {
               <UsersIcon size={26} />
             </div>
             <div className="ref-metric-text">
-              <strong>100+</strong>
-              <span>NGO Members and growing</span>
+              <strong>Connect</strong>
+              <span>NGO membership and collaboration</span>
             </div>
           </div>
 

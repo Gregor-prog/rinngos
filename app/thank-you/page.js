@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export const metadata = {
+export const metadata = { robots: { index: false, follow: false }, alternates: { canonical: '/thank-you' },
   title: 'Thank You | RINNGOS',
   description: 'Form submission confirmation.'
 };

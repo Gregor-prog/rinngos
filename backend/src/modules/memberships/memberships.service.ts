@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { MembershipStatus } from '@prisma/client';
-import { IsEmail, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CreateMembershipDto {
   @IsString()
@@ -45,7 +45,7 @@ export class CreateMembershipDto {
 }
 
 export class UpdateMembershipStatusDto {
-  @IsNotEmpty()
+  @IsEnum(MembershipStatus)
   status: MembershipStatus;
 }
 
@@ -95,14 +95,20 @@ export class MembershipsService {
   }
 
   async lookup(query: string) {
+    if (typeof query !== 'string') return [];
+    const search = query.trim();
+    if (search.length < 3 || search.length > 100) return [];
     return this.prisma.membership.findMany({
       where: {
+        status: { in: [MembershipStatus.APPROVED, MembershipStatus.REVALIDATED] },
         OR: [
-          { orgName: { contains: query, mode: 'insensitive' } },
-          { cac: { contains: query, mode: 'insensitive' } },
-          { email: { contains: query, mode: 'insensitive' } },
+          { orgName: { contains: search, mode: 'insensitive' } },
+          { acronym: { contains: search, mode: 'insensitive' } },
         ],
       },
+      select: { orgName: true, acronym: true, lga: true, thematic: true, status: true },
+      take: 20,
+      orderBy: { orgName: 'asc' },
     });
   }
 }

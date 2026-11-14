@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import FormWrapper from '@/components/FormWrapper';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/partner-with-us' },
   title: 'Partner With Us | RINNGOS',
   description: 'Explore partnership opportunities with Rivers Network of NGOs (RINNGOS) for civil society development.'
 };
@@ -57,7 +57,7 @@ export default function PartnerWithUsPage() {
                   </div>
                   <div className="field">
                     <label htmlFor="pEmail">Email Address *</label>
-                    <input id="pEmail" type="email" name="email" required placeholder="name@domain.org" />
+                    <input id="pEmail" type="email" name="email" autoComplete="email" spellCheck={false} required placeholder="name@domain.org" />
                   </div>
                   <div className="field full">
                     <label htmlFor="pType">Partnership Type *</label>

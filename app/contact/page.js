@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import FormWrapper from '@/components/FormWrapper';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/contact' },
   title: 'Contact Us | RINNGOS',
   description: 'Get in touch with Rivers Network of NGOs (RINNGOS) Secretariat in Port Harcourt, Rivers State.'
 };
@@ -34,7 +34,7 @@ export default function ContactPage() {
                 <p>
                   <strong>Address:</strong> Port Harcourt, Rivers State, Nigeria<br />
                   <strong>Phone:</strong> <a href="tel:+2348033402265" style={{ color: 'var(--green)' }}>+234 803 340 2265</a><br />
-                  <strong>Email:</strong> <a href="mailto:info@rinngos.org" style={{ color: 'var(--green)' }}>info@rinngos.org</a><br />
+                  <strong>Email:</strong> <a href="mailto:riversngonetwork@gmail.com" style={{ color: 'var(--green)' }}>riversngonetwork@gmail.com</a><br />
                   <strong>Website:</strong> <a href="https://www.rinngos.org" target="_blank" rel="noopener noreferrer">www.rinngos.org</a><br />
                   <strong>Facebook:</strong> <a href="https://www.facebook.com/Riversnetworkofngos" target="_blank" rel="noopener noreferrer">Rivers Network of NGOs</a>
                 </p>
@@ -50,7 +50,7 @@ export default function ContactPage() {
                   </div>
                   <div className="field full">
                     <label htmlFor="cntEmail">Email Address *</label>
-                    <input id="cntEmail" type="email" name="email" required placeholder="email@domain.org" />
+                    <input id="cntEmail" type="email" name="email" autoComplete="email" spellCheck={false} required placeholder="email@domain.org" />
                   </div>
                   <div className="field full">
                     <label htmlFor="cntPhone">Phone Number</label>

@@ -1,10 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { IsArray, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsArray, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class QueryClinicDto {
   @IsString()
   @IsNotEmpty()
+  @MaxLength(2000)
   query: string;
 }
 
@@ -28,14 +29,14 @@ export class ClinicService {
 
   async query(q: string) {
     const s = q.toLowerCase();
-    const allKb = await this.prisma.clinicKB.findMany();
+    const allKb = await this.prisma.clinicKB.findMany({ orderBy: { updatedAt: 'desc' } });
 
     if (allKb.length === 0) {
       // Fallback default response if database has not been seeded
       return {
         query: q,
         answer:
-          'I can help with NGO registration, governance, funding readiness, regulatory policies, self-regulation, safeguarding, Community Development Plans, extractive justice, training, webinars and RINNGOS membership. Please describe the issue in one or two sentences.',
+          'The guidance library is awaiting reviewed entries. Please contact the Secretariat for help with this question.',
       };
     }
 
@@ -54,7 +55,7 @@ export class ClinicService {
       query: q,
       answer: best
         ? best.answer
-        : 'I can help with NGO registration, governance, funding readiness, regulatory policies, self-regulation, safeguarding, Community Development Plans, extractive justice, training, webinars and RINNGOS membership. Please describe the issue in one or two sentences and include the type of organisation or community involved.',
+        : 'No reviewed entry matches this question. Please contact the Secretariat for further guidance.',
     };
   }
 

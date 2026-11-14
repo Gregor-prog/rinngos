@@ -19,7 +19,7 @@ export class RegisterAdminDto {
   email: string;
 
   @IsString()
-  @MinLength(6)
+  @MinLength(12)
   password: string;
 
   @IsString()

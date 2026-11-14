@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect } from 'react';
+import { formContracts } from '@/lib/form-contracts';
 import {
   PhoneIcon,
   MailIcon,
@@ -13,10 +15,15 @@ import {
 } from '@/components/Icons';
 
 export default function Footer() {
+  useEffect(() => {
+    try {
+      for (const name of Object.keys(formContracts)) localStorage.removeItem(`rinngos_${name}_submissions`);
+    } catch {}
+  }, []);
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   return (
@@ -26,7 +33,7 @@ export default function Footer() {
         <div className="ref-footer-col ref-footer-brand">
           <Link href="/" className="ref-footer-logo">
             <div className="ref-footer-logo-box">
-              <img src="/assets/img/rinngos-logo.png" alt="RINNGOS" />
+              <img src="/assets/img/rinngos-logo.png" alt="RINNGOS" width="210" height="70" loading="lazy" />
             </div>
           </Link>
           <div className="ref-footer-taglines">
@@ -53,13 +60,13 @@ export default function Footer() {
         <div className="ref-footer-col">
           <h4 className="ref-footer-heading" style={{ visibility: 'hidden' }}>Platforms</h4>
           <ul className="ref-footer-list">
-            <li><Link href="/clinic-ai">RINNGOS Clinic AI</Link></li>
+            <li><Link href="/clinic-ai">RINNGOS Clinic</Link></li>
             <li><Link href="/webinars">Webinars & Events</Link></li>
             <li><Link href="/partner-with-us">Partner With Us</Link></li>
             <li><Link href="/news">News & Rimpact</Link></li>
             <li><Link href="/#impact">Our Impact</Link></li>
             <li><Link href="/contact">Contact</Link></li>
-            <li><Link href="/about#faqs">FAQs</Link></li>
+            <li><Link href="/contact">Secretariat support</Link></li>
           </ul>
         </div>
 
@@ -104,15 +111,6 @@ export default function Footer() {
           <div className="ref-footer-socials">
             <a href="https://www.facebook.com/Riversnetworkofngos" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <FacebookIcon size={16} />
-            </a>
-            <a href="https://x.com/rinngos" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
-              <TwitterXIcon size={15} />
-            </a>
-            <a href="https://linkedin.com/company/rinngos" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <LinkedinIcon size={15} />
-            </a>
-            <a href="https://youtube.com/@rinngos" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-              <YoutubeIcon size={16} />
             </a>
           </div>
         </div>
