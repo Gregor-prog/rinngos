@@ -1,4 +1,10 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import { isStepDownTrainingUpcoming, stepDownTraining } from '@/lib/announcements';
+import { eventDate } from '@/lib/events';
+import styles from './announcements.module.css';
+
+export const revalidate = 60;
 
 export const metadata = { alternates: { canonical: '/news' },
   title: 'News & Rimpact | RINNGOS',
@@ -6,6 +12,8 @@ export const metadata = { alternates: { canonical: '/news' },
 };
 
 export default function NewsPage() {
+  const { title, date, location, registrationUrl } = stepDownTraining;
+
   return (
     <main>
       <section className="page-hero">
@@ -23,9 +31,58 @@ export default function NewsPage() {
         </div>
       </section>
 
+      <section className="section alt" aria-labelledby="announcements">
+        <div className="container">
+          <h2 id="announcements">Latest Announcements</h2>
+          <div className={`grid-2 ${styles.grid}`}>
+            <article className={`card ${styles.article}`} id="cso-self-regulation-step-down-training">
+              <h3>{title}</h3>
+              <p><time dateTime={date}>{eventDate(date)}</time> · {location}</p>
+              <Image
+                src="/assets/img/cso-step-down-training-2026.jpg"
+                alt="Official training flyer with an illustration of civil society colleagues planning together"
+                width={1280}
+                height={896}
+                sizes="(max-width: 760px) 100vw, 50vw"
+                className={styles.poster}
+              />
+              <p>The RINNGOS Self-Regulation Committee is organising this in-person training for member organisations in collaboration with the Rivers State Ministry of Social Welfare and Rehabilitation.</p>
+              <p><strong>Theme</strong> — Capacity Strengthening for Development Planning and Sustainability</p>
+              <p><strong>Special guest</strong> — Permanent Secretary, Rivers State Ministry of Social Welfare and Rehabilitation</p>
+              {isStepDownTrainingUpcoming() && (
+                <>
+                  <p>Eligible member organisations should complete the Google Form to receive an invitation. Your responses will help us plan the session.</p>
+                  <p>The form description still lists 4 December. The training flyers show Tuesday, 8 December 2026 at 8:30 am in Port Harcourt.</p>
+                  <div className={styles.actions}>
+                    <a href={registrationUrl} className="btn btn-green">Complete the registration form</a>
+                    <Link href="/contact">Contact the Secretariat</Link>
+                  </div>
+                </>
+              )}
+              <a href="/assets/img/cso-step-down-training-2026-portrait.jpg">View the portrait flyer</a>
+            </article>
+
+            <article className={`card ${styles.article}`} id="international-volunteer-day">
+              <h3>International Volunteer Day</h3>
+              <p><time dateTime="2026-12-05">5 December 2026</time></p>
+              <Image
+                src="/assets/img/international-volunteer-day-2026.jpg"
+                alt="Three volunteers working together to pack supplies"
+                width={887}
+                height={443}
+                sizes="(max-width: 760px) 100vw, 50vw"
+                className={styles.poster}
+              />
+              <p>Thank you to the volunteers who give their time and skills to strengthen communities across Rivers State.</p>
+              <Link href="/volunteers">Volunteer with RINNGOS</Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section id="rimpact" className="section">
         <div className="container">
-          <p className="notice">These publication topics are awaiting verified articles, issue dates and approved files. Published materials will be available in the <Link href="/resources">resource library</Link>.</p>
+          <p className="notice">The planned Rimpact articles below are awaiting verified content, issue dates and approved files. Published materials will be available in the <Link href="/resources">resource library</Link>.</p>
           <div className="grid-2">
             <article className="card news-card">
               <div className="news-thumb">Rimpact Conference</div>

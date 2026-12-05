@@ -170,12 +170,12 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="ref-news-details">
-                  <h4>Rimpact Publications</h4>
+                  <h4>International Volunteer Day</h4>
                   <p>
-                    Approved newsletters and network updates will be linked as they become available.
+                    Thank you to the volunteers strengthening communities across Rivers State.
                   </p>
                   <div className="ref-news-links">
-                    <Link href="/news">View Publication Updates →</Link>
+                    <Link href="/news#international-volunteer-day">Read the message →</Link>
                     <Link href="/news" className="more-link">More News →</Link>
                   </div>
                 </div>

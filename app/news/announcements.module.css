@@ -1,0 +1,30 @@
+.grid {
+  align-items: start;
+  margin-top: 24px;
+}
+
+.article {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  scroll-margin-top: 24px;
+}
+
+.article h3,
+.article p {
+  margin: 0;
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
