@@ -3,6 +3,7 @@ import Link from 'next/link';
 import ActivismCampaignFeature from '@/components/ActivismCampaignFeature';
 import { isStepDownTrainingUpcoming, stepDownTraining } from '@/lib/announcements';
 import { eventDate } from '@/lib/events';
+import { unObservancesPath } from '@/lib/un-observances';
 import styles from './announcements.module.css';
 
 export const revalidate = 60;
@@ -34,6 +35,11 @@ export default function NewsPage() {
 
       <div className="container">
         <ActivismCampaignFeature />
+        <aside className={`card ${styles.article} ${styles.observances}`} aria-labelledby="un-observances-heading">
+          <h2 id="un-observances-heading">Weekly UN Observances</h2>
+          <p>See upcoming UN observances and ways to take part in Rivers State.</p>
+          <Link href={unObservancesPath} className="btn btn-green">Read the weekly update <span aria-hidden="true">→</span></Link>
+        </aside>
       </div>
 
       <section className="section alt" aria-labelledby="announcements">

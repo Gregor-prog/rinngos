@@ -3,6 +3,7 @@ import ActivismCampaignFeature from '@/components/ActivismCampaignFeature';
 import HeroSection from '@/components/HeroSection';
 import UpcomingEvent from '@/components/UpcomingEvent';
 import { programs } from '@/lib/data';
+import { unObservancesPath } from '@/lib/un-observances';
 
 export const dynamic = 'force-dynamic';
 import {
@@ -181,6 +182,7 @@ export default function HomePage() {
                   </p>
                   <div className="ref-news-links">
                     <Link href="/news#international-volunteer-day">Read the message →</Link>
+                    <Link href={unObservancesPath}>Weekly UN observances →</Link>
                     <Link href="/news" className="more-link">More News →</Link>
                   </div>
                 </div>

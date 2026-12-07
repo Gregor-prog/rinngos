@@ -1,4 +1,5 @@
 import { activismCampaign } from '@/lib/activism-campaign';
+import { unObservancesPath } from '@/lib/un-observances';
 
 const siteUrl = 'https://www.rinngos.org';
 const lastModified = new Date('2026-09-29');
@@ -35,5 +36,9 @@ export default function sitemap() {
     priority: route === '' ? 1 : 0.7,
   }));
 
-  return [...pages, { url: `${siteUrl}${activismCampaign.href}` }];
+  return [
+    ...pages,
+    { url: `${siteUrl}${activismCampaign.href}` },
+    { url: `${siteUrl}${unObservancesPath}`, changeFrequency: 'weekly' },
+  ];
 }

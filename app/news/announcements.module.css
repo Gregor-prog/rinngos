@@ -15,6 +15,16 @@
   margin: 0;
 }
 
+.observances {
+  margin-bottom: 1.5rem;
+}
+
+.observances h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.25rem;
+}
+
 .poster {
   display: block;
   width: 100%;

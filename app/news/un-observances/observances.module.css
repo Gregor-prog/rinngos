@@ -1,0 +1,98 @@
+.edition {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.editionHeader {
+  margin-bottom: 1.4rem;
+}
+
+.editionHeader h2,
+.upcoming h2 {
+  margin: 0 0 .25rem;
+  color: var(--navy);
+  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  line-height: 1.25;
+}
+
+.editionHeader p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.observanceList,
+.upcomingList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.observanceList {
+  display: grid;
+  gap: 1rem;
+}
+
+.observance {
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--green);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.observance time,
+.upcoming time {
+  display: block;
+  color: var(--green-hover);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.observance h3 {
+  margin: .25rem 0 .5rem;
+  color: var(--navy);
+  line-height: 1.25;
+  font-size: 1.25rem;
+}
+
+.observance p {
+  margin: 0 0 .75rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+}
+
+.edition a {
+  color: var(--navy-light);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.upcoming {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  background: #f8fafc;
+}
+
+.upcomingList li {
+  border-bottom: 1px solid var(--line);
+  padding-block: .75rem;
+}
+
+.calendarLink {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+@media (max-width: 700px) {
+  .edition {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
