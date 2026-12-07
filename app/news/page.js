@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import ActivismCampaignFeature from '@/components/ActivismCampaignFeature';
 import { isStepDownTrainingUpcoming, stepDownTraining } from '@/lib/announcements';
 import { eventDate } from '@/lib/events';
 import styles from './announcements.module.css';
@@ -30,6 +31,10 @@ export default function NewsPage() {
           </p>
         </div>
       </section>
+
+      <div className="container">
+        <ActivismCampaignFeature />
+      </div>
 
       <section className="section alt" aria-labelledby="announcements">
         <div className="container">

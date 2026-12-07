@@ -1,0 +1,36 @@
+.feature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-block: 1.5rem;
+  border-inline-start: 5px solid #f69a4e;
+  border-radius: var(--radius);
+  padding: 1.25rem clamp(1rem, 3vw, 2rem);
+  background: #231a35;
+  color: #fff7ef;
+}
+
+.feature p {
+  margin: 0 0 .25rem;
+  color: #ffc38e;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.feature h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+  line-height: 1.25;
+}
+
+.link {
+  min-height: 44px;
+  background: #ffb475;
+  color: #231a35;
+}
+
+.link:hover {
+  background: #ffd0a8;
+}

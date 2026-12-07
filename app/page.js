@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ActivismCampaignFeature from '@/components/ActivismCampaignFeature';
 import HeroSection from '@/components/HeroSection';
 import UpcomingEvent from '@/components/UpcomingEvent';
 import { programs } from '@/lib/data';
@@ -36,6 +37,10 @@ export default function HomePage() {
     <main className="ref-main">
       {/* 1. Hero Section & Metrics Ribbon */}
       <HeroSection />
+
+      <div className="container">
+        <ActivismCampaignFeature />
+      </div>
 
       {/* 2. Our 10 Strategic Programmes */}
       <section className="ref-section ref-programmes-section" id="programmes">

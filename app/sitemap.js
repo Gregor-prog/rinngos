@@ -1,3 +1,5 @@
+import { activismCampaign } from '@/lib/activism-campaign';
+
 const siteUrl = 'https://www.rinngos.org';
 const lastModified = new Date('2026-09-29');
 
@@ -26,10 +28,12 @@ const routes = [
 ];
 
 export default function sitemap() {
-  return routes.map((route) => ({
+  const pages = routes.map((route) => ({
     url: `${siteUrl}${route}`,
     lastModified,
     changeFrequency: route === '' ? 'weekly' : 'monthly',
     priority: route === '' ? 1 : 0.7,
   }));
+
+  return [...pages, { url: `${siteUrl}${activismCampaign.href}` }];
 }
