@@ -1,12 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import ActivismCampaignFeature from '@/components/ActivismCampaignFeature';
-import { isStepDownTrainingUpcoming, stepDownTraining } from '@/lib/announcements';
+import { stepDownTraining } from '@/lib/announcements';
 import { eventDate } from '@/lib/events';
 import { unObservancesPath } from '@/lib/un-observances';
 import styles from './announcements.module.css';
-
-export const revalidate = 60;
 
 export const metadata = { alternates: { canonical: '/news' },
   title: 'News & Rimpact | RINNGOS',
@@ -49,6 +47,12 @@ export default function NewsPage() {
             <article className={`card ${styles.article}`} id="cso-self-regulation-step-down-training">
               <h3>{title}</h3>
               <p><time dateTime={date}>{eventDate(date)}</time> · {location}</p>
+              <p>If the Secretariat has asked your organisation to submit its details for the Port Harcourt training, please complete the data form.</p>
+              <div className={styles.actions}>
+                <a href={registrationUrl} className="btn btn-green">Open the training data form</a>
+                <Link href="/contact">Contact the Secretariat</Link>
+              </div>
+              <p>The Google Form lists 4 December 2026. The latest RINNGOS flyer gives 8 December 2026 at 8:30 a.m. WAT.</p>
               <Image
                 src="/assets/img/cso-step-down-training-2026.jpg"
                 alt="Official training flyer with an illustration of civil society colleagues planning together"
@@ -57,19 +61,9 @@ export default function NewsPage() {
                 sizes="(max-width: 760px) 100vw, 50vw"
                 className={styles.poster}
               />
-              <p>The RINNGOS Self-Regulation Committee is organising this in-person training for member organisations in collaboration with the Rivers State Ministry of Social Welfare and Rehabilitation.</p>
+              <p>The RINNGOS Self-Regulation Committee scheduled this in-person training for member organisations in collaboration with the Rivers State Ministry of Social Welfare and Rehabilitation.</p>
               <p><strong>Theme</strong> — Capacity Strengthening for Development Planning and Sustainability</p>
               <p><strong>Special guest</strong> — Permanent Secretary, Rivers State Ministry of Social Welfare and Rehabilitation</p>
-              {isStepDownTrainingUpcoming() && (
-                <>
-                  <p>Eligible member organisations should complete the Google Form to receive an invitation. Your responses will help us plan the session.</p>
-                  <p>The form description still lists 4 December. The training flyers show Tuesday, 8 December 2026 at 8:30 am in Port Harcourt.</p>
-                  <div className={styles.actions}>
-                    <a href={registrationUrl} className="btn btn-green">Complete the registration form</a>
-                    <Link href="/contact">Contact the Secretariat</Link>
-                  </div>
-                </>
-              )}
               <a href="/assets/img/cso-step-down-training-2026-portrait.jpg">View the portrait flyer</a>
             </article>
 
