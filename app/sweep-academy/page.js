@@ -56,7 +56,13 @@ export default function SweepAcademyPage() {
         <div className="container">
           <div className="section-title">
             <span>Enrolment</span>
-            <h2>Register Training Interest</h2><p>Share your preferred track. The Secretariat will confirm schedules, availability and any fees before enrolment.</p>
+            <h2>Register Training Interest</h2>
+            <p>
+              Share your preferred track. The Secretariat will confirm schedules, availability and any fees before enrolment. You can also shape our 2027 capacity building plan via the{' '}
+              <Link href="/cdp-readiness-tna" style={{ color: 'var(--green)', textDecoration: 'underline' }}>
+                CDP Readiness &amp; 2027 CSO TNA Survey
+              </Link>.
+            </p>
           </div>
 
           <FormWrapper name="sweep-academy-enrolment">

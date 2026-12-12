@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
 import path from 'node:path';
-import { prepareSubmission } from '../../lib/form-contracts.js';
+import { formContracts, prepareSubmission } from '../../lib/form-contracts.js';
 import { navigation } from '../../lib/navigation.js';
 import { splitEvents } from '../../lib/events.js';
 import { isWebsiteRequest } from '../../lib/request-origin.js';
@@ -60,4 +60,113 @@ test('all navigation pages and anchors exist', () => {
     assert.ok(fs.existsSync(file), link.href + ' has no page');
     if (anchor) assert.ok(fs.readFileSync(file, 'utf8').includes('id="' + anchor + '"'), link.href + ' has no anchor');
   }
+});
+test('all website forms map to distinct worksheets with required columns and clean sheetData', () => {
+  const expectedTabs = {
+    'volunteer-registration': 'Volunteers',
+    'membership-registration': 'Memberships',
+    'contact-form': 'Contact',
+    'partnership-enquiry': 'Partnerships',
+    'feedback-submission': 'Feedback',
+    'sweep-academy-enrolment': 'Sweep Academy',
+    'coworking-booking': 'Co-Working',
+    'webinar-registration': 'Events & Webinars',
+    'self-regulation-readiness': 'Self-Regulation Readiness',
+    'cdp-tna-survey': 'CDP & 2027 TNA',
+  };
+  const names = Object.keys(formContracts);
+  assert.deepEqual(Object.fromEntries(names.map((name) => [name, formContracts[name].sheetName])), expectedTabs);
+  const sheetNames = new Set();
+  for (const name of names) {
+    const contract = formContracts[name];
+    assert.ok(contract.sheetName && !sheetNames.has(contract.sheetName), `${name} must have a unique sheetName`);
+    sheetNames.add(contract.sheetName);
+    const keys = contract.columns.map((c) => c.key);
+    assert.equal(keys[0], 'submittedAt');
+    assert.equal(keys[1], 'reference');
+    for (const field of contract.fields) {
+      assert.ok(keys.includes(field), `${name} worksheet columns must include ${field}`);
+    }
+  }
+  const vol = prepareSubmission('volunteer-registration', { fullName: 'Volunteer', email: 'v@example.org', phone: '+2348000000000', affiliation: 'Community group' });
+  assert.equal(vol.sheetName, 'Volunteers');
+  assert.equal(vol.sheetData.affiliation, 'Community group');
+
+  const id = '00000000-0000-4000-8000-000000000001';
+  const evt = prepareSubmission('webinar-registration', { eventId: id, email: 'v@example.org', fullName: 'Visitor' });
+  assert.equal(evt.sheetName, 'Events & Webinars');
+  assert.equal(evt.sheetData.eventId, id);
+});
+test('self-regulation readiness and CDP/TNA surveys validate choices and build clean sheetData and contact summaries', () => {
+  const srr = prepareSubmission('self-regulation-readiness', {
+    membershipStatus: 'Proposed Member',
+    orgName: 'Rivers Community Action',
+    acronym: 'RCA',
+    fullName: 'Grace Amadi',
+    contactRole: 'Executive Director',
+    email: 'GRACE@EXAMPLE.ORG',
+    phone: '+2348030000000',
+    lga: 'Port Harcourt',
+    cacStatus: 'Registered - Incorporated Trustees',
+    hasBoard: 'Yes',
+    hasConstitution: 'Yes',
+    hasSafeguarding: 'In Progress',
+    hasFinancialControls: 'Yes',
+    readinessNotes: 'Need safeguarding policy template.',
+  });
+  assert.equal(srr.prefix, 'SRR');
+  assert.equal(srr.sheetName, 'Self-Regulation Readiness');
+  assert.equal(srr.endpoint, 'contact');
+  assert.equal(srr.sheetData.email, 'grace@example.org');
+  assert.equal(srr.sheetData.membershipStatus, 'Proposed Member');
+  assert.match(srr.data.message, /Membership Status: Proposed Member/);
+  assert.throws(() => prepareSubmission('self-regulation-readiness', {
+    membershipStatus: 'Invalid',
+    orgName: 'RCA',
+    fullName: 'Grace Amadi',
+    contactRole: 'ED',
+    email: 'grace@example.org',
+    phone: '+2348030000000',
+    lga: 'Port Harcourt',
+    cacStatus: 'Registered - Incorporated Trustees',
+    hasBoard: 'Yes',
+    hasConstitution: 'Yes',
+    hasSafeguarding: 'Yes',
+    hasFinancialControls: 'Yes',
+  }), /new, proposed or existing member/);
+
+  const tna = prepareSubmission('cdp-tna-survey', {
+    orgName: 'Delta Youth Initiative',
+    fullName: 'Boma Tamuno',
+    contactRole: 'Programmes Lead',
+    email: 'BOMA@EXAMPLE.ORG',
+    phone: '+2348050000000',
+    lga: 'Obio/Akpor',
+    membershipStatus: 'Existing Member',
+    cdpReadiness: 'In progress (drafting community priorities)',
+    thematicFocus: 'Governance & Accountability',
+    topTrainingNeed: 'Participatory Community Development Planning (CDP)',
+    secondaryTrainingNeed: 'Monitoring, Evaluation, Accountability & Learning (MEAL)',
+    deliveryFormat: 'In-person workshop (Port Harcourt)',
+    capacityGaps: 'Field facilitation tools for wards.',
+  });
+  assert.equal(tna.prefix, 'TNA');
+  assert.equal(tna.sheetName, 'CDP & 2027 TNA');
+  assert.equal(tna.endpoint, 'contact');
+  assert.equal(tna.sheetData.email, 'boma@example.org');
+  assert.equal(tna.sheetData.topTrainingNeed, 'Participatory Community Development Planning (CDP)');
+  assert.match(tna.data.message, /Top 2027 Training Need: Participatory Community Development Planning \(CDP\)/);
+  assert.throws(() => prepareSubmission('cdp-tna-survey', {
+    orgName: 'DYI',
+    fullName: 'Boma Tamuno',
+    contactRole: 'Lead',
+    email: 'boma@example.org',
+    phone: '+2348050000000',
+    lga: 'Unknown LGA',
+    membershipStatus: 'Existing Member',
+    cdpReadiness: 'Not yet started',
+    thematicFocus: 'Governance & Accountability',
+    topTrainingNeed: 'Participatory Community Development Planning (CDP)',
+    deliveryFormat: 'Live online webinar',
+  }), /LGA/);
 });

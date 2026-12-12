@@ -24,7 +24,10 @@ The implementation phases and remaining publication/deployment gates are tracked
 - Real PostgreSQL concurrency, migration, persistence, backup and email delivery still require staging acceptance.
 
 ## Forms and content
-The website posts to its own allowlisted API routes, which call NestJS. Success is displayed only after the API returns a saved record ID. The displayed reference contains that ID. Browser storage is never used to retain submissions; legacy copies are removed when their forms load. Native Netlify Forms is no longer used.
+The website posts to its own allowlisted API routes, which validate inputs via `lib/form-contracts.js` and write to separate worksheets in the shared Google Sheets workbook (the same workbook used by the Step-Down Training Google Form) and/or forward to the NestJS API when `API_ORIGIN` is configured. Success is displayed only after confirmation is returned. Browser storage is never used to retain submissions; legacy copies are removed when their forms load. Native Netlify Forms is no longer used.
+
+### Google Sheets configuration
+To connect all website forms to the Step-Down Training workbook, set `GOOGLE_SHEETS_SPREADSHEET_ID` plus either `GOOGLE_SERVICE_ACCOUNT_JSON` or `GOOGLE_SERVICE_ACCOUNT_EMAIL` and `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY` in server-side environment variables (never `NEXT_PUBLIC_`), and share the workbook with the service account email as **Editor**. Each form automatically creates and populates its own worksheet tab (`Volunteers`, `Memberships`, `Contact`, `Partnerships`, `Feedback`, `Sweep Academy`, `Co-Working`, `Events & Webinars`, `Self-Regulation Readiness`, and `CDP & 2027 TNA`).
 
 Events, resources and Clinic guidance have one source: the API database. Empty and unavailable states are explicit. There are no fabricated event dates, publication downloads, leadership identities or impact totals. An event retry using the same email returns its original reference; event registrations enforce capacity within a serializable transaction. Co-working submissions request availability; they do not reserve a room automatically.
 

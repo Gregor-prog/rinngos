@@ -21,6 +21,11 @@ export default function CommunityPlansPage() {
           <p>
             Supporting inclusive, participatory local development priorities, baseline assessments, project design and monitoring across all 23 LGAs.
           </p>
+          <div style={{ marginTop: '20px' }}>
+            <Link href="/cdp-readiness-tna" className="btn btn-green">
+              Complete CDP Readiness &amp; 2027 CSO TNA Survey →
+            </Link>
+          </div>
         </div>
       </section>
 

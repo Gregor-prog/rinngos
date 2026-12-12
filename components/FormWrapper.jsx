@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 
-export default function FormWrapper({ name, children, className = 'form-card' }) {
+export default function FormWrapper({ name, children, className = 'form-card', acceptingResponses = true }) {
   const [state, setState] = useState({ status: 'idle' });
   const busy = useRef(false);
   const statusRef = useRef(null);
@@ -16,7 +16,7 @@ export default function FormWrapper({ name, children, className = 'form-card' })
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (busy.current) return;
+    if (!acceptingResponses || busy.current) return;
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
     busy.current = true;
@@ -45,7 +45,8 @@ export default function FormWrapper({ name, children, className = 'form-card' })
       aria-busy={state.status === 'pending'}
       aria-describedby={statusId}
     >
-      <fieldset className="form-fields" disabled={state.status === 'pending'}>
+      {acceptingResponses ? null : <p className="notice">Online submissions are temporarily unavailable. <Link href="/contact">Contact the Secretariat</Link> for assistance.</p>}
+      <fieldset className="form-fields" disabled={!acceptingResponses || state.status === 'pending'}>
         <legend className="sr-only">{name.replaceAll('-', ' ')}</legend>
         {children}
       </fieldset>

@@ -59,7 +59,12 @@ export default function MembershipPage() {
           <div className="section-title">
             <span>Registration Form</span>
             <h2>Register Your Organisation</h2>
-            <p>Fill out the form below to initiate membership registration or revalidation.</p>
+            <p>
+              Fill out the form below to initiate membership registration or revalidation, or complete the{' '}
+              <Link href="/self-regulation-readiness" style={{ color: 'var(--green)', textDecoration: 'underline' }}>
+                RINNGOS CBO Self-Regulation Readiness Assessment
+              </Link>.
+            </p>
           </div>
 
           <FormWrapper name="membership-registration">

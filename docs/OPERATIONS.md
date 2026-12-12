@@ -14,7 +14,24 @@ The existing authenticated API supports administrators; a complete staff dashboa
 
 The upstream token-protected HTTP administrator bootstrap is retained and disabled by default. It is enabled only when `ADMIN_BOOTSTRAP_TOKEN` is explicitly configured, and refuses creation after an administrator exists. Prefer the local bootstrap command; remove any temporary HTTP bootstrap token after setup.
 
-Volunteer interest forms use the Secretariat contact workflow. Their affiliation is included in the saved message, and the visitor receives a `VOL-` reference.
+Volunteer interest forms use the Secretariat contact workflow (and are saved to the `Volunteers` worksheet when Google Sheets is configured). Their affiliation is included in the saved message, and the visitor receives a `VOL-` reference.
+
+## Google Sheets workbook
+The website routes form submissions to dedicated tabs in the central Google Sheets workbook configured by `GOOGLE_SHEETS_SPREADSHEET_ID`:
+- `Volunteers` (`volunteer-registration`)
+- `Memberships` (`membership-registration`)
+- `Contact` (`contact-form`)
+- `Partnerships` (`partnership-enquiry`)
+- `Feedback` (`feedback-submission`)
+- `Sweep Academy` (`sweep-academy-enrolment`)
+- `Co-Working` (`coworking-booking`)
+- `Events & Webinars` (`webinar-registration`)
+- `Self-Regulation Readiness` (`self-regulation-readiness`)
+- `CDP & 2027 TNA` (`cdp-tna-survey`)
+
+Share the workbook with the configured Google Service Account email (`Editor` access). Keep `GOOGLE_SERVICE_ACCOUNT_JSON` / `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY` strictly in server-side environment secrets (never `NEXT_PUBLIC_`). Missing worksheet tabs and header rows are created automatically on first submission.
+
+Both assessments require a confirmed workbook write before returning a receipt. Existing operational forms continue to use the API when configured and log any Sheets sync failure. Event registration requires the API so event availability and capacity are checked before a registration can be recorded. The separately hosted Step-Down Training Google Form manages its response workbook through Google Forms.
 
 ## Content approval
 - Upload approved publication files to an HTTPS document host and create Resource records through the authenticated API. Verify file URLs and permissions.
