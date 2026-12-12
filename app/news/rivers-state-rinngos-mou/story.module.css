@@ -21,12 +21,22 @@
   text-underline-offset: .18em;
 }
 
-.clipping {
+.figure {
   margin: 1.5rem 0 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
   background: #f8fafc;
+}
+
+.leadPhoto {
+  margin: 0 0 1.25rem;
+}
+
+.leadPhoto img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
 }
 
 .photo {
@@ -44,7 +54,7 @@
   inset-block-start: -73.6%;
 }
 
-.clipping figcaption {
+.figure figcaption {
   padding: .75rem 1rem;
   color: var(--muted);
   font-size: .875rem;

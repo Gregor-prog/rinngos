@@ -19,11 +19,25 @@ const videos = [
 ];
 
 const audioUrl = '/assets/rinngos-partnership-audio-2026-12-11.mp3';
+const groupPhoto = {
+  src: '/assets/img/rinngos-step-down-training-group-2026.jpg',
+  alt: 'Eight people pose in front of the RINNGOS and Rivers State Government training banner',
+  width: 1080,
+  height: 809,
+};
 
 export const metadata = {
   title: `${story.title} | RINNGOS`,
   description: story.summary,
   alternates: { canonical: story.href },
+  openGraph: {
+    type: 'article',
+    siteName: 'RINNGOS',
+    url: story.href,
+    title: story.title,
+    description: story.summary,
+    images: [{ url: groupPhoto.src, alt: groupPhoto.alt, width: groupPhoto.width, height: groupPhoto.height }],
+  },
 };
 
 export default function RiversRinngosMouPage() {
@@ -40,6 +54,18 @@ export default function RiversRinngosMouPage() {
 
         <div className={`container ${styles.story}`}>
           <div className={styles.articleBody}>
+            <figure className={`${styles.figure} ${styles.leadPhoto}`}>
+              <Image
+                src={groupPhoto.src}
+                alt={groupPhoto.alt}
+                width={groupPhoto.width}
+                height={groupPhoto.height}
+                sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1240px) 60vw, 760px"
+                fetchPriority="high"
+                loading="eager"
+              />
+              <figcaption>Group photograph from the CSO Self-Regulation Step-Down Training in Port Harcourt.</figcaption>
+            </figure>
             <p className={styles.lead}>
               The Rivers State Ministry of Social Welfare and Rehabilitation and RINNGOS signed a memorandum of understanding at the close of the CSO Self-Regulation Step-Down Training in Port Harcourt. The partnership aims to help non-governmental, community-based and civil society organisations strengthen how they operate and contribute to local development.
             </p>
@@ -51,7 +77,7 @@ export default function RiversRinngosMouPage() {
             </p>
             <p><Link href={stepDownTraining.href}>See the original step-down training announcement</Link></p>
 
-            <figure className={styles.clipping}>
+            <figure className={styles.figure}>
               <div className={styles.photo}>
                 <Image
                   src="/assets/img/the-tide-rinngos-training-2026-12-11.png"
