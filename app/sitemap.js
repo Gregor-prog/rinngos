@@ -1,4 +1,5 @@
 import { activismCampaign } from '@/lib/activism-campaign';
+import { riversRinngosMou } from '@/lib/rivers-rinngos-mou';
 import { unObservancesPath } from '@/lib/un-observances';
 
 const siteUrl = 'https://www.rinngos.org';
@@ -41,6 +42,7 @@ export default function sitemap() {
   return [
     ...pages,
     { url: `${siteUrl}${activismCampaign.href}` },
+    { url: `${siteUrl}${riversRinngosMou.href}` },
     { url: `${siteUrl}${unObservancesPath}`, changeFrequency: 'weekly' },
   ];
 }

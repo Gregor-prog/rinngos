@@ -1,0 +1,78 @@
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-block: clamp(1.75rem, 5vw, 3.75rem);
+}
+
+.articleBody > p {
+  margin: 0 0 1rem;
+}
+
+.lead {
+  font-size: 1.14rem;
+  line-height: 1.65;
+}
+
+.story a {
+  color: var(--navy-light);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.clipping {
+  margin: 1.5rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 876 / 500;
+  overflow: hidden;
+}
+
+/* Frame the training photograph within the supplied newspaper page. */
+.photo img {
+  position: absolute;
+  inline-size: 137%;
+  max-inline-size: none;
+  inset-inline-start: -15.6%;
+  inset-block-start: -73.6%;
+}
+
+.clipping figcaption {
+  padding: .75rem 1rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.coverage h2,
+.coverage h3 {
+  margin: 0;
+  color: var(--navy);
+}
+
+.coverage ul {
+  margin: .5rem 0 1.25rem;
+  padding-inline-start: 1.15rem;
+}
+
+.coverage li + li {
+  margin-top: .55rem;
+}
+
+.audio {
+  display: block;
+  inline-size: 100%;
+  margin-block: .5rem;
+}
+
+@media (max-width: 760px) {
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import ActivismCampaignFeature from '@/components/ActivismCampaignFeature';
 import { stepDownTraining } from '@/lib/announcements';
 import { eventDate } from '@/lib/events';
+import { riversRinngosMou } from '@/lib/rivers-rinngos-mou';
 import { unObservancesPath } from '@/lib/un-observances';
 import styles from './announcements.module.css';
 
@@ -44,6 +45,12 @@ export default function NewsPage() {
         <div className="container">
           <h2 id="announcements">Latest Announcements</h2>
           <div className={`grid-2 ${styles.grid}`}>
+            <article className={`card ${styles.article} ${styles.featured}`}>
+              <h3>{riversRinngosMou.title}</h3>
+              <p><time dateTime={riversRinngosMou.date}>{riversRinngosMou.dateLabel}</time></p>
+              <p>{riversRinngosMou.summary}</p>
+              <Link href={riversRinngosMou.href} className="btn btn-green">Read the story and see the coverage <span aria-hidden="true">→</span></Link>
+            </article>
             <article className={`card ${styles.article}`} id="cso-self-regulation-step-down-training">
               <h3>{title}</h3>
               <p><time dateTime={date}>{eventDate(date)}</time> · {location}</p>
@@ -64,6 +71,7 @@ export default function NewsPage() {
               <p>The RINNGOS Self-Regulation Committee scheduled this in-person training for member organisations in collaboration with the Rivers State Ministry of Social Welfare and Rehabilitation.</p>
               <p><strong>Theme</strong> — Capacity Strengthening for Development Planning and Sustainability</p>
               <p><strong>Special guest</strong> — Permanent Secretary, Rivers State Ministry of Social Welfare and Rehabilitation</p>
+              <Link href={riversRinngosMou.href}>Read the training recap and MoU coverage</Link>
               <a href="/assets/img/cso-step-down-training-2026-portrait.jpg">View the portrait flyer</a>
             </article>
 

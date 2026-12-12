@@ -4,6 +4,7 @@ import HeroSection from '@/components/HeroSection';
 import UpcomingEvent from '@/components/UpcomingEvent';
 import { programs } from '@/lib/data';
 import { unObservancesPath } from '@/lib/un-observances';
+import { riversRinngosMou } from '@/lib/rivers-rinngos-mou';
 
 export const dynamic = 'force-dynamic';
 import {
@@ -176,12 +177,12 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="ref-news-details">
-                  <h4>International Volunteer Day</h4>
+                  <h4>Rivers State and RINNGOS sign MoU</h4>
                   <p>
-                    Thank you to the volunteers strengthening communities across Rivers State.
+                    The agreement followed self-regulation training for civil society organisations in Port Harcourt.
                   </p>
                   <div className="ref-news-links">
-                    <Link href="/news#international-volunteer-day">Read the message →</Link>
+                    <Link href={riversRinngosMou.href}>Read the story →</Link>
                     <Link href={unObservancesPath}>Weekly UN observances →</Link>
                     <Link href="/news" className="more-link">More News →</Link>
                   </div>

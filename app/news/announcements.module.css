@@ -15,6 +15,11 @@
   margin: 0;
 }
 
+.featured {
+  grid-column: 1 / -1;
+  border-inline-start: 4px solid var(--green);
+}
+
 .observances {
   margin-bottom: 1.5rem;
 }
