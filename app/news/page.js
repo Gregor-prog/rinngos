@@ -4,6 +4,7 @@ import ActivismCampaignFeature from '@/components/ActivismCampaignFeature';
 import { stepDownTraining } from '@/lib/announcements';
 import { eventDate } from '@/lib/events';
 import { riversRinngosMou } from '@/lib/rivers-rinngos-mou';
+import { rimpactSpecialEdition } from '@/lib/step-down-publications';
 import { unObservancesPath } from '@/lib/un-observances';
 import styles from './announcements.module.css';
 
@@ -95,7 +96,24 @@ export default function NewsPage() {
 
       <section id="rimpact" className="section">
         <div className="container">
-          <p className="notice">The planned Rimpact articles below are awaiting verified content, issue dates and approved files. Published materials will be available in the <Link href="/resources">resource library</Link>.</p>
+          <h2>Rimpact publications</h2>
+          <article className={`card ${styles.edition}`} id="rimpact-december-2026">
+            <Image
+              src="/assets/img/rimpact-december-2026-cover.jpg"
+              alt="RIMPACT special edition cover featuring a group photograph from the Port Harcourt training"
+              width={602}
+              height={850}
+              sizes="(max-width: 520px) 128px, 152px"
+              className={styles.cover}
+            />
+            <div className={styles.editionBody}>
+              <p>Volume 4, Issue 12</p>
+              <h3>{rimpactSpecialEdition.title}</h3>
+              <p>Workshop proceedings, the Ministry partnership, the Port Harcourt Declaration, and the proposed 2027 training programme.</p>
+              <a href={rimpactSpecialEdition.href} className="btn btn-green">{rimpactSpecialEdition.linkLabel}</a>
+            </div>
+          </article>
+          <p className="notice">The planned Rimpact articles below are awaiting verified content, issue dates and approved files.</p>
           <div className="grid-2">
             <article className="card news-card">
               <div className="news-thumb">Rimpact Conference</div>

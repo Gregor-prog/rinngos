@@ -43,3 +43,38 @@
   align-items: center;
   gap: 12px 20px;
 }
+
+.edition {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-bottom: 1.5rem;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.editionBody h3 {
+  margin-block: .2rem .45rem;
+}
+
+.editionBody > p:first-child {
+  margin: 0;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .edition {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cover {
+    width: 128px;
+  }
+}

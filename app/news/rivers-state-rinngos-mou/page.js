@@ -2,7 +2,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { stepDownTraining } from '@/lib/announcements';
 import { riversRinngosMou as story } from '@/lib/rivers-rinngos-mou';
+import { portHarcourtDeclaration, rimpactSpecialEdition } from '@/lib/step-down-publications';
 import styles from './story.module.css';
+import { trainingPhotos } from './training-photos';
 
 const coverage = [
   { name: 'Rivers State Ministry of Information and Communications', href: 'https://moic.rv.gov.ng/rsg-partners-rinngos-to-strengthen-ngos-others/' },
@@ -77,6 +79,18 @@ export default function RiversRinngosMouPage() {
             </p>
             <p><Link href={stepDownTraining.href}>See the original step-down training announcement</Link></p>
 
+            <section className={`card ${styles.publications}`} aria-labelledby="training-publications">
+              <h2 id="training-publications">Workshop publications</h2>
+              <ul>
+                <li><a href={rimpactSpecialEdition.href}>{rimpactSpecialEdition.linkLabel}</a></li>
+                <li>
+                  <a href={portHarcourtDeclaration.href}>{portHarcourtDeclaration.linkLabel}</a>
+                  <p>{portHarcourtDeclaration.status}</p>
+                </li>
+              </ul>
+              <a href="#training-in-pictures">See training photos</a>
+            </section>
+
             <figure className={styles.figure}>
               <div className={styles.photo}>
                 <Image
@@ -105,6 +119,22 @@ export default function RiversRinngosMouPage() {
             <a href={audioUrl}>Open the audio file (MP3)</a>
           </aside>
         </div>
+
+        <section className={`section alt ${styles.gallery}`} aria-labelledby="training-in-pictures">
+          <div className="container">
+            <h2 id="training-in-pictures" tabIndex={-1}>Training in pictures</h2>
+            <div className={styles.galleryGrid}>
+              {trainingPhotos.map(({ src, width, height, alt, caption }) => (
+                <figure key={src} className={styles.figure}>
+                  <a href={src} aria-label={`View full-size photograph: ${caption}`} className={styles.galleryImage}>
+                    <Image src={src} width={width} height={height} alt={alt} sizes="(max-width: 540px) calc(100vw - 40px), (max-width: 800px) 44vw, (max-width: 1240px) 30vw, 388px" />
+                  </a>
+                  <figcaption>{caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
       </article>
     </main>
   );
