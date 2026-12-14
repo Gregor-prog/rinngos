@@ -4,14 +4,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect } from 'react';
 import { formContracts } from '@/lib/form-contracts';
+import { facebookProfileUrl, linkedinProfileUrl } from '@/lib/site-links';
 import {
   PhoneIcon,
   MailIcon,
   MapPinIcon,
   FacebookIcon,
-  TwitterXIcon,
   LinkedinIcon,
-  YoutubeIcon,
   UpArrowIcon
 } from '@/components/Icons';
 
@@ -51,7 +50,7 @@ export default function Footer() {
             <li><Link href="/about">About Us</Link></li>
             <li><Link href="/programmes">Our Programmes</Link></li>
             <li><Link href="/community-plans">Community Development Plans (23 LGAs)</Link></li>
-            <li><Link href="/regulatory-policies">Regulatory Policies</Link></li>
+            <li><Link href="/regulatory-policies">Policy documents</Link></li>
             <li><Link href="/resources">Knowledge & Resources</Link></li>
             <li><Link href="/sweep-academy">Sweep Academy</Link></li>
           </ul>
@@ -93,13 +92,13 @@ export default function Footer() {
               <span>Rivers State, Nigeria</span>
             </div>
             <a
-              href="https://www.facebook.com/Riversnetworkofngos"
+              href={facebookProfileUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="contact-row"
             >
               <FacebookIcon size={14} />
-              <span>facebook.com/Riversnetworkofngos</span>
+              <span>Rinngos Rivers on Facebook</span>
             </a>
           </div>
         </div>
@@ -111,8 +110,11 @@ export default function Footer() {
             “A harmonised NGO sector for a more prosperous Rivers State.”
           </p>
           <div className="ref-footer-socials">
-            <a href="https://www.facebook.com/Riversnetworkofngos" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <a href={facebookProfileUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <FacebookIcon size={16} />
+            </a>
+            <a href={linkedinProfileUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <LinkedinIcon size={16} />
             </a>
           </div>
         </div>

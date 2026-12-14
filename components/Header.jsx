@@ -44,7 +44,6 @@ export default function Header() {
           <summary className="ref-nav-link">{group.title}<ChevronDownIcon size={12} /></summary>
           <div className="ref-dropdown-menu">{group.children.map((link) => <Link key={link.href} href={link.href} className="ref-dropdown-link" aria-current={pathname === link.href ? 'page' : undefined} onClick={navigate}>{link.label}</Link>)}</div>
         </details>)}
-        <Link href="/clinic-ai" className="ref-nav-tab" onClick={navigate}>Get Support</Link><Link href="/partner-with-us" className="ref-nav-tab" onClick={navigate}>Partner</Link>
         <form action="/search" role="search" className="mobile-site-search"><label className="sr-only" htmlFor="mobile-search">Search RINNGOS</label><input id="mobile-search" type="search" name="q" placeholder="Search RINNGOS…" /><button type="submit" aria-label="Search RINNGOS"><SearchIcon size={18} /></button></form>
       </div></nav>
     </header>

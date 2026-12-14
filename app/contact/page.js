@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import FormWrapper from '@/components/FormWrapper';
+import { facebookProfileUrl, linkedinProfileUrl } from '@/lib/site-links';
 
 export const metadata = { alternates: { canonical: '/contact' },
   title: 'Contact Us | RINNGOS',
@@ -18,9 +19,7 @@ export default function ContactPage() {
             Get In Touch
           </span>
           <h1>Contact RINNGOS Secretariat</h1>
-          <p>
-            Reach out to our secretariat for general inquiries, membership guidance, partnerships or event information.
-          </p>
+          <p>Contact the Secretariat about membership, revalidation, partnerships or events.</p>
         </div>
       </section>
 
@@ -28,16 +27,20 @@ export default function ContactPage() {
         <div className="container">
           <div className="grid-2">
             <div>
-              <div className="card">
+              <div className="card" id="revalidation">
                 <span className="badge">Secretariat Contact</span>
                 <h3>Rivers Network of NGOs</h3>
                 <p>
                   <strong>Address:</strong> Port Harcourt, Rivers State, Nigeria<br />
                   <strong>Phone:</strong> <a href="tel:+2348033402265" style={{ color: 'var(--green)' }}>+234 803 340 2265</a><br />
                   <strong>Email:</strong> <a href="mailto:riversngonetwork@gmail.com" style={{ color: 'var(--green)' }}>riversngonetwork@gmail.com</a><br />
-                  <strong>Website:</strong> <a href="https://www.rinngos.org" target="_blank" rel="noopener noreferrer">www.rinngos.org</a><br />
-                  <strong>Facebook:</strong> <a href="https://www.facebook.com/Riversnetworkofngos" target="_blank" rel="noopener noreferrer">Rivers Network of NGOs</a>
+                  <strong>Website:</strong> <a href="https://www.rinngos.org" target="_blank" rel="noopener noreferrer">www.rinngos.org</a>
                 </p>
+                <h3 id="social-media">Social media</h3>
+                <ul className="reference-list">
+                  <li><a href={facebookProfileUrl} target="_blank" rel="noopener noreferrer">Rinngos Rivers on Facebook</a></li>
+                  <li><a href={linkedinProfileUrl} target="_blank" rel="noopener noreferrer">Rivers Network of NGOs on LinkedIn</a></li>
+                </ul>
               </div>
             </div>
 

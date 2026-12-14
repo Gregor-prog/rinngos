@@ -42,16 +42,34 @@ export default function NewsPage() {
         </aside>
       </div>
 
-      <section className="section alt" aria-labelledby="announcements">
+      <section className="section alt" aria-labelledby="in-the-news">
         <div className="container">
-          <h2 id="announcements">Latest Announcements</h2>
+          <h2 id="in-the-news">RINNGOS in the News</h2>
           <div className={`grid-2 ${styles.grid}`}>
             <article className={`card ${styles.article} ${styles.featured}`}>
               <h3>{riversRinngosMou.title}</h3>
               <p><time dateTime={riversRinngosMou.date}>{riversRinngosMou.dateLabel}</time></p>
               <p>{riversRinngosMou.summary}</p>
-              <Link href={riversRinngosMou.href} className="btn btn-green">Read the story and see the coverage <span aria-hidden="true">→</span></Link>
+              <div className={styles.actions}>
+                <Link href={riversRinngosMou.href} className="btn btn-green">Read the story <span aria-hidden="true">→</span></Link>
+                <Link href={`${riversRinngosMou.href}#media-coverage`}>See media coverage</Link>
+              </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="press-releases">
+        <div className="container">
+          <h2 id="press-releases">Press releases</h2>
+          <p>No RINNGOS press releases are posted here yet. <Link href="/contact">Contact the Secretariat for a statement</Link>.</p>
+        </div>
+      </section>
+
+      <section className="section alt" aria-labelledby="announcements">
+        <div className="container">
+          <h2 id="announcements">Latest Announcements</h2>
+          <div className={`grid-2 ${styles.grid}`}>
             <article className={`card ${styles.article}`} id="cso-self-regulation-step-down-training">
               <h3>{title}</h3>
               <p><time dateTime={date}>{eventDate(date)}</time> · {location}</p>

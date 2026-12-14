@@ -1,6 +1,7 @@
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { facebookProfileUrl, linkedinProfileUrl } from '@/lib/site-links';
 
 const siteUrl = process.env.SITE_URL || 'https://www.rinngos.org';
 const organizationJsonLd = {
@@ -17,12 +18,7 @@ const organizationJsonLd = {
     addressRegion: 'Rivers State',
     addressCountry: 'NG'
   },
-  sameAs: [
-    'https://www.facebook.com/Riversnetworkofngos',
-    'https://x.com/RiversNgoNetwork',
-    'https://linkedin.com/company/rinngos',
-    'https://youtube.com/@rinngos'
-  ]
+  sameAs: [facebookProfileUrl, linkedinProfileUrl]
 };
 const websiteJsonLd = {
   '@context': 'https://schema.org',
