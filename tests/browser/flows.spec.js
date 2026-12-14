@@ -55,7 +55,7 @@ test('events, publications, search and Clinic use real service states', async ({
   await expect(page.locator('select[name="eventId"]')).toContainText('Confirmed future session');
   await expect(page.locator('select[name="eventId"]')).not.toContainText('Archived session');
   await page.goto('/resources');
-  await expect(page.getByRole('link', { name: /Open Document/ })).toHaveAttribute('href', 'https://example.org/guide.pdf');
+  await expect(page.getByRole('link', { name: /Open Document Reviewed governance guide/ })).toHaveAttribute('href', 'https://example.org/guide.pdf');
   await page.goto('/volunteers');
   await page.getByLabel('Full Name *', { exact: true }).fill('Volunteer');
   await page.getByLabel('Email Address *', { exact: true }).fill('volunteer@example.org');
