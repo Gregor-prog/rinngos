@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect } from 'react';
 import { formContracts } from '@/lib/form-contracts';
-import { facebookProfileUrl, linkedinProfileUrl } from '@/lib/site-links';
+import { facebookProfileUrl, linkedinProfileUrl, secretariatEmail } from '@/lib/site-links';
 import {
   PhoneIcon,
   MailIcon,
@@ -83,9 +83,9 @@ export default function Footer() {
               <PhoneIcon size={14} />
               <span>+234 813 405 6222</span>
             </a>
-            <a href="mailto:riversngonetwork@gmail.com" className="contact-row">
+            <a href={`mailto:${secretariatEmail}`} className="contact-row">
               <MailIcon size={14} />
-              <span>riversngonetwork@gmail.com</span>
+              <span>{secretariatEmail}</span>
             </a>
             <div className="contact-row">
               <MapPinIcon size={14} />

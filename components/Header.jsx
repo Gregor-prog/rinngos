@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { navigation } from '@/lib/navigation';
+import { secretariatEmail } from '@/lib/site-links';
 import { ChevronDownIcon, MenuIcon, CloseIcon, SearchIcon } from '@/components/Icons';
 
 export default function Header() {
@@ -30,7 +31,7 @@ export default function Header() {
       }
     }}>
       <div className="ref-topbar"><div className="container ref-topbar-inner">
-        <div className="ref-topbar-left"><span>Rivers State, Nigeria</span><a href="tel:+2348033402265">+234 803 340 2265</a><a href="mailto:riversngonetwork@gmail.com">riversngonetwork@gmail.com</a></div>
+        <div className="ref-topbar-left"><span>Rivers State, Nigeria</span><a href="tel:+2348033402265">+234 803 340 2265</a><a href={`mailto:${secretariatEmail}`}>{secretariatEmail}</a></div>
         <div className="topbar-links"><Link href="/feedback">Feedback</Link><Link href="/contact">Secretariat support</Link></div>
       </div></div>
       <div className="ref-brandbar"><div className="container ref-brandbar-inner">

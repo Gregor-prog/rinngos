@@ -1,7 +1,7 @@
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { facebookProfileUrl, linkedinProfileUrl } from '@/lib/site-links';
+import { facebookProfileUrl, linkedinProfileUrl, secretariatEmail } from '@/lib/site-links';
 
 const siteUrl = process.env.SITE_URL || 'https://www.rinngos.org';
 const organizationJsonLd = {
@@ -11,7 +11,7 @@ const organizationJsonLd = {
   alternateName: 'RINNGOS',
   url: siteUrl,
   logo: `${siteUrl}/assets/img/rinngos-logo.png`,
-  email: 'riversngonetwork@gmail.com',
+  email: secretariatEmail,
   telephone: ['+2348033402265', '+2348134056222'],
   address: {
     '@type': 'PostalAddress',

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { publicCollection } from '@/lib/api-server';
 import { publishedResources } from '@/lib/published-resources';
+import { secretariatEmail } from '@/lib/site-links';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { alternates: { canonical: '/resources' }, title: 'Resource Library | RINNGOS', description: 'Published RINNGOS documents, toolkits and learning materials.' };
@@ -57,7 +58,7 @@ export default async function ResourcesPage({ searchParams }) {
       {annualReports.length > 0 ? (
         <div className="resource-grid">{annualReports.map((item) => <ResourceCard key={item.id} item={item} heading="h3" />)}</div>
       ) : (
-        <p>No annual report downloads are currently listed here. <a href="mailto:riversngonetwork@gmail.com?subject=RINNGOS%20annual%20report%20request">Email the Secretariat to request an annual report</a>.</p>
+        <p>No annual report downloads are currently listed here. <a href={`mailto:${secretariatEmail}?subject=RINNGOS%20annual%20report%20request`}>Email the Secretariat to request an annual report</a>.</p>
       )}
     </div>
   </section>}

@@ -1,10 +1,12 @@
+import { secretariatEmail } from '@/lib/site-links';
+
 export function GET() {
   const body = `# RINNGOS
 
 Rivers Network of NGOs (RINNGOS) is a civil society network supporting NGO coordination, self-regulation, training, partnerships, and community development work in Rivers State, Nigeria.
 
 Authoritative site: https://www.rinngos.org
-Contact: riversngonetwork@gmail.com
+Contact: ${secretariatEmail}
 Phone: +234 803 340 2265; +234 813 405 6222
 
 Key public pages:

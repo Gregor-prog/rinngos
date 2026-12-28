@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import FormWrapper from '@/components/FormWrapper';
-import { facebookProfileUrl, linkedinProfileUrl } from '@/lib/site-links';
+import { facebookProfileUrl, linkedinProfileUrl, secretariatEmail } from '@/lib/site-links';
 
 export const metadata = { alternates: { canonical: '/contact' },
   title: 'Contact Us | RINNGOS',
@@ -33,7 +33,7 @@ export default function ContactPage() {
                 <p>
                   <strong>Address:</strong> Port Harcourt, Rivers State, Nigeria<br />
                   <strong>Phone:</strong> <a href="tel:+2348033402265" style={{ color: 'var(--green)' }}>+234 803 340 2265</a><br />
-                  <strong>Email:</strong> <a href="mailto:riversngonetwork@gmail.com" style={{ color: 'var(--green)' }}>riversngonetwork@gmail.com</a><br />
+                  <strong>Email:</strong> <a href={`mailto:${secretariatEmail}`} style={{ color: 'var(--green)' }}>{secretariatEmail}</a><br />
                   <strong>Website:</strong> <a href="https://www.rinngos.org" target="_blank" rel="noopener noreferrer">www.rinngos.org</a>
                 </p>
                 <h3 id="social-media">Social media</h3>
