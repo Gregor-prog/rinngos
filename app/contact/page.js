@@ -33,7 +33,7 @@ export default function ContactPage() {
                 <p>
                   <strong>Address:</strong> Port Harcourt, Rivers State, Nigeria<br />
                   <strong>Phone:</strong> <a href="tel:+2348033402265" style={{ color: 'var(--green)' }}>+234 803 340 2265</a><br />
-                  <strong>Email:</strong> <a href="mailto:riversngonetwork@gmail.com" style={{ color: 'var(--green)' }}>riversngonetwork@gmail.com</a><br />
+                  <strong>Email:</strong> <a href="mailto:secretariat@rinngos.org" style={{ color: 'var(--green)' }}>secretariat@rinngos.org</a><br />
                   <strong>Website:</strong> <a href="https://www.rinngos.org" target="_blank" rel="noopener noreferrer">www.rinngos.org</a>
                 </p>
                 <h3 id="social-media">Social media</h3>

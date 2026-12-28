@@ -83,9 +83,9 @@ export default function Footer() {
               <PhoneIcon size={14} />
               <span>+234 813 405 6222</span>
             </a>
-            <a href="mailto:riversngonetwork@gmail.com" className="contact-row">
+            <a href="mailto:secretariat@rinngos.org" className="contact-row">
               <MailIcon size={14} />
-              <span>riversngonetwork@gmail.com</span>
+              <span>secretariat@rinngos.org</span>
             </a>
             <div className="contact-row">
               <MapPinIcon size={14} />

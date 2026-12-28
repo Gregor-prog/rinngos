@@ -57,7 +57,7 @@ export default async function ResourcesPage({ searchParams }) {
       {annualReports.length > 0 ? (
         <div className="resource-grid">{annualReports.map((item) => <ResourceCard key={item.id} item={item} heading="h3" />)}</div>
       ) : (
-        <p>No annual report downloads are currently listed here. <a href="mailto:riversngonetwork@gmail.com?subject=RINNGOS%20annual%20report%20request">Email the Secretariat to request an annual report</a>.</p>
+        <p>No annual report downloads are currently listed here. <a href="mailto:secretariat@rinngos.org?subject=RINNGOS%20annual%20report%20request">Email the Secretariat to request an annual report</a>.</p>
       )}
     </div>
   </section>}

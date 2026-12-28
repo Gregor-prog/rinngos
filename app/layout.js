@@ -11,7 +11,7 @@ const organizationJsonLd = {
   alternateName: 'RINNGOS',
   url: siteUrl,
   logo: `${siteUrl}/assets/img/rinngos-logo.png`,
-  email: 'riversngonetwork@gmail.com',
+  email: 'secretariat@rinngos.org',
   telephone: ['+2348033402265', '+2348134056222'],
   address: {
     '@type': 'PostalAddress',
