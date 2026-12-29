@@ -53,6 +53,9 @@ export default async function SelfRegulationReadinessPage() {
                 membership registration
               </Link>.
             </p>
+            <p>
+              <Link href="/regulatory-policies#champions-training-needs-survey">Looking for the Self-Regulation Champions training needs survey?</Link>
+            </p>
           </div>
 
           <FormWrapper name="self-regulation-readiness" acceptingResponses={isGoogleSheetsConfigured()}>
