@@ -17,7 +17,7 @@ The upstream token-protected HTTP administrator bootstrap is retained and disabl
 Volunteer interest forms use the Secretariat contact workflow (and are saved to the `Volunteers` worksheet when Google Sheets is configured). Their affiliation is included in the saved message, and the visitor receives a `VOL-` reference.
 
 ## Google Sheets workbook
-The website routes form submissions to dedicated tabs in the central Google Sheets workbook configured by `GOOGLE_SHEETS_SPREADSHEET_ID`:
+The website routes form submissions to dedicated tabs in the central Google Sheets workbook:
 - `Volunteers` (`volunteer-registration`)
 - `Memberships` (`membership-registration`)
 - `Contact` (`contact-form`)
@@ -29,7 +29,20 @@ The website routes form submissions to dedicated tabs in the central Google Shee
 - `Self-Regulation Readiness` (`self-regulation-readiness`)
 - `CDP & 2027 TNA` (`cdp-tna-survey`)
 
-Share the workbook with the configured Google Service Account email (`Editor` access). Keep `GOOGLE_SERVICE_ACCOUNT_JSON` / `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY` strictly in server-side environment secrets (never `NEXT_PUBLIC_`). Missing worksheet tabs and header rows are created automatically on first submission.
+### Option A: Apps Script (no Google Cloud setup)
+Do this signed in to the Google account that owns the workbook. The script runs as whoever deploys it, so submissions stop if that account loses access.
+1. Open the workbook and choose Extensions > Apps Script. Replace the contents of `Code.gs` with `integrations/google-apps-script/Code.gs`.
+2. Next to Services, choose +, select Google Sheets API, keep the name `Sheets`, and add it.
+3. Select the `setup` function, choose Run and approve the permissions. Copy the secret from the execution log.
+4. Choose Deploy > New deployment > Web app. Set Execute as to Me and Who has access to Anyone. Copy the URL ending in `/exec`.
+5. In the website host, set `GOOGLE_APPS_SCRIPT_URL` and `GOOGLE_APPS_SCRIPT_SECRET` for Production, then redeploy.
+
+After editing the script, use Deploy > Manage deployments > Edit > New version so the URL stays the same. Anyone who can edit the workbook can read the secret. To replace it, delete `FORMS_SECRET` under Project Settings > Script Properties, run `setup` again and update the website host.
+
+### Option B: Google service account
+Set `GOOGLE_SHEETS_SPREADSHEET_ID` and share the workbook with the configured Google Service Account email (`Editor` access). Keep `GOOGLE_SERVICE_ACCOUNT_JSON` / `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY` strictly in server-side environment secrets (never `NEXT_PUBLIC_`).
+
+With either option, missing worksheet tabs and header rows are created automatically on first submission.
 
 Both assessments require a confirmed workbook write before returning a receipt. Existing operational forms continue to use the API when configured and log any Sheets sync failure. Event registration requires the API so event availability and capacity are checked before a registration can be recorded. The separately hosted Step-Down Training Google Form manages its response workbook through Google Forms.
 
